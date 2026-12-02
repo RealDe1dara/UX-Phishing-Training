@@ -1,24 +1,25 @@
 # Phishing training prototype
 
-Local React 19 + TypeScript + Vite + Tailwind CSS v4 project. The final tested Figma design is a visual reference; do not edit remote Figma/FigJam files.
+React 19 + TypeScript + Vite + Tailwind CSS v4. Do not edit remote Figma/FigJam files.
 
 ## Commands
 
-- `npm ci`: install the committed npm lockfile (Node 22.18+).
-- `npm run dev`: start Vite; no Figma preview server is assumed.
-- `npm run check`: typecheck, domain regression tests and formatting check.
-- `npm run build`: typecheck and production build.
-- `npm run format`: format the project with oxfmt.
+- `npm ci`: install the lockfile (Node 22.18+).
+- `npm run dev`: start Vite; WSL file polling is intentional.
+- `npm run check`: TypeScript and regression/architecture tests.
+- `npm run build`: TypeScript and production build.
 
-## Structure
+## Boundaries
 
-- `src/App.tsx`: view/overlay coordination, no scoring or persistence implementation.
-- `src/domain`: types and pure training/scoring/storage-validation rules.
-- `src/hooks/useTraining.ts`: React state and localStorage integration.
-- `src/data`: illustrative lesson and test content. Counts derive from these arrays.
-- `src/components`: shared UI primitives, layout, training elements and accessible dialogs.
-- `src/pages`: lesson list, learning, test and error-review views.
-- `src/styles`: SDS-derived tokens and responsive application CSS; imported by `src/index.css`.
-- `tests`: meaningful scoring/persistence/state-transition regression tests, using Node's built-in runner.
+- `src/app`: small entry, typed screen/dialog composition, navigation controller and global styles. No scoring or storage rules.
+- `src/layouts`: shell, header and screen-change focus management.
+- `src/pages`: thin composition wrappers; import training only through `features/training/index.ts`.
+- `src/features/training`: curriculum, domain rules, state, persistence integration and training UI. External consumers use its public `index.ts`; internal modules use direct relative imports.
+- `src/components`: domain-agnostic UI primitives and accessible Modal.
+- `src/services`: domain-agnostic browser integrations; errors are handled by callers.
+- `src/assets`: bundled local images/icons.
+- `tests`: Node regression tests and enforced feature boundaries/cycle checks. Domain tests may import internals directly.
 
-Preserve Slovak interface copy and the tested flows. Keep domain rules outside page components. Use shared primitives; no new UI framework is needed. Tailwind Preflight handles base resets; global element styles belong in `@layer base`.
+Preserve Slovak copy, styling, tested flows, stable content IDs, localStorage key and state format. Keep domain rules outside views. Avoid empty scaffolding folders and new UI frameworks. Tailwind Preflight handles resets; global element styles belong in `@layer base`.
+
+Use four spaces, `{NamedImport}` spacing, single quotes and no semicolons. Organize imports with TypeScript. Formatting is editor-managed; do not add project-local Prettier files or dependencies.
