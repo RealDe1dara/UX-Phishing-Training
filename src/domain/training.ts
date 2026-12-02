@@ -1,4 +1,14 @@
-import type { Answer, Answers, Lesson, LessonSession, Situation, TrainingState } from './types'
+import type {
+  Answer,
+  Answers,
+  Lesson,
+  LessonCaseProgress,
+  LessonCase,
+  LearningStep,
+  LessonSession,
+  Situation,
+  TrainingState,
+} from './types'
 
 export const STORAGE_KEY = 'phishing-training-state'
 export const PASS_RATIO = 0.8
@@ -19,6 +29,64 @@ export const isAnswer = (value: unknown): value is Answer =>
   ['yes', 'no', 'unsure'].includes(value as string)
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value)
+
+export const getLearningSituation = (unit: LessonCase, step: LearningStep): Situation =>
+  step === 'analysis' ? unit.example : unit.question
+
+const snapshot = ({
+  step,
+  signals,
+  answer,
+  questionId,
+}: LessonCaseProgress): LessonCaseProgress => ({
+  step,
+  signals,
+  answer,
+  ...(questionId === undefined ? {} : { questionId }),
+})
+
+export function rememberLessonCase(lesson: Lesson, session: LessonSession): LessonSession {
+  const unit = lesson.situations[session.index]
+  const progress = { ...snapshot(session), questionId: unit.question.id }
+  return {
+    ...session,
+    ...progress,
+    history: { ...session.history, [unit.id]: progress },
+  }
+}
+
+export function visitLessonCase(
+  lesson: Lesson,
+  session: LessonSession,
+  index: number,
+): LessonSession {
+  if (!Number.isInteger(index) || index < 0 || index >= lesson.situations.length) return session
+  const remembered = rememberLessonCase(lesson, session)
+  const previous = remembered.history?.[lesson.situations[index].id] ?? createSession()
+  return { ...snapshot(previous), index, step: 'analysis', history: remembered.history }
+}
+
+export function getLessonProgress(lesson: Lesson, session?: LessonSession): number {
+  if (!session) return 0
+  return lesson.situations.filter((situation, index) => {
+    const progress = index === session.index ? session : session.history?.[situation.id]
+    return progress?.questionId === situation.question.id && isAnswer(progress.answer)
+  }).length
+}
+
+function restoreCase(value: unknown, questionId: number): LessonCaseProgress | null {
+  if (!isRecord(value)) return null
+  const previousAnswer = isAnswer(value.answer) ? value.answer : null
+  const matches = value.questionId === questionId
+  const answer = matches ? previousAnswer : null
+  const step =
+    value.step === 'feedback' && previousAnswer && !matches
+      ? 'question'
+      : value.step === 'question' || (value.step === 'feedback' && answer)
+        ? value.step
+        : 'analysis'
+  return { step, answer, signals: value.signals === true, ...(matches ? { questionId } : {}) }
+}
 
 export function evaluateTest(situations: Situation[], answers: Answers) {
   const answered = situations.filter(({ id }) => isAnswer(answers[id])).length
@@ -72,12 +140,17 @@ export function restoreState(
           Number(session.index) < lesson.situations.length
             ? Number(session.index)
             : 0
-        const answer = isAnswer(session.answer) ? session.answer : null
-        const step =
-          session.step === 'question' || (session.step === 'feedback' && answer)
-            ? session.step
-            : 'analysis'
-        clean.sessions[lesson.id] = { index, step, answer, signals: session.signals === true }
+        const progress = restoreCase(session, lesson.situations[index].question.id)!
+        const restored: LessonSession = { index, ...progress }
+        if (isRecord(session.history)) {
+          const history: Record<number, LessonCaseProgress> = {}
+          for (const situation of lesson.situations) {
+            const previous = restoreCase(session.history[situation.id], situation.question.id)
+            if (previous) history[situation.id] = previous
+          }
+          restored.history = history
+        }
+        clean.sessions[lesson.id] = restored
       }
     }
     clean.testPassed = value.testPassed === true || value.testCompleted === true
@@ -120,15 +193,38 @@ export function updateTraining(
             : (state.sessions[action.lessonId] ?? createSession()),
         },
       }
-    case 'session':
-      if (!lessons.some((l) => l.id === action.lessonId)) return state
-      return { ...state, sessions: { ...state.sessions, [action.lessonId]: action.session } }
-    case 'completeLesson':
-      if (!lessons.some((l) => l.id === action.lessonId)) return state
+    case 'session': {
+      const lesson = lessons.find((l) => l.id === action.lessonId)
+      if (
+        !lesson ||
+        !Number.isInteger(action.session.index) ||
+        !lesson.situations[action.session.index]
+      )
+        return state
+      return {
+        ...state,
+        sessions: {
+          ...state.sessions,
+          [action.lessonId]: rememberLessonCase(lesson, action.session),
+        },
+      }
+    }
+    case 'completeLesson': {
+      const lesson = lessons.find((l) => l.id === action.lessonId)
+      const session = state.sessions[action.lessonId]
+      if (
+        !lesson ||
+        !session ||
+        session.step !== 'feedback' ||
+        session.index !== lesson.situations.length - 1 ||
+        getLessonProgress(lesson, session) !== lesson.situations.length
+      )
+        return state
       return {
         ...state,
         completedLessons: [...new Set([...state.completedLessons, action.lessonId])],
       }
+    }
     case 'answerTest':
       if (
         !isTestUnlocked(state, lessons) ||

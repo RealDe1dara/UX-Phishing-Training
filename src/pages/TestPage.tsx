@@ -1,7 +1,7 @@
 import { MessageCard } from '../components/MessageCard'
 import { AnswerOptions } from '../components/training/AnswerOptions'
 import { Button, Heading, Notification, Progress, StatusPill } from '../components/ui'
-import { lessons } from '../data/lessons'
+import { lessons } from '../data/lessons/index.ts'
 import { testSituations } from '../data/testSituations'
 import { evaluateTest } from '../domain/training'
 import type { Answer, Answers } from '../domain/types'

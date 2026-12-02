@@ -1,4 +1,5 @@
-import { lessons } from '../data/lessons'
+import { lessons } from '../data/lessons/index.ts'
+import { getLessonProgress } from '../domain/training'
 import type { LessonSession } from '../domain/types'
 import { Button, Heading, Progress, StatusPill } from '../components/ui'
 
@@ -32,7 +33,7 @@ export function HomePage({
         {lessons.map((lesson) => {
           const done = completed.includes(lesson.id)
           const session = sessions[lesson.id]
-          const count = session ? session.index + (session.step === 'feedback' ? 1 : 0) : 0
+          const count = getLessonProgress(lesson, session)
           return (
             <article className="list-row" key={lesson.id}>
               <Heading level={2}>

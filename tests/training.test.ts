@@ -1,10 +1,13 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { lessons } from '../src/data/lessons.ts'
+import { lessons } from '../src/data/lessons/index.ts'
 import { testSituations } from '../src/data/testSituations.ts'
 import {
   createInitialState,
   createSession,
+  getLearningSituation,
+  getLessonProgress,
+  visitLessonCase,
   evaluateTest,
   isTestUnlocked,
   restoreState,
@@ -85,7 +88,14 @@ test('lesson sessions resume at their saved step; restart resets only that lesso
   }
   state = reduce(state, { type: 'session', lessonId: 6, session })
   state = reduce(state, { type: 'openLesson', lessonId: 6, restart: false })
-  assert.deepEqual(state.sessions[6], session)
+  assert.equal(state.sessions[6].step, 'feedback')
+  assert.equal(state.sessions[6].answer, 'unsure')
+  assert.deepEqual(state.sessions[6].history?.[6], {
+    step: 'feedback',
+    answer: 'unsure',
+    signals: true,
+    questionId: lessons[5].situations[0].question.id,
+  })
   state = reduce(state, { type: 'openLesson', lessonId: 6, restart: true })
   assert.deepEqual(state.sessions[6], createSession())
   assert.equal(state.completedLessons.includes(6), false)
@@ -123,9 +133,233 @@ test('valid persisted state round-trips and legacy achievement is migrated', () 
 
 test('lesson and test datasets have distinct IDs, complete feedback, and relevant unique examples', () => {
   assert.equal(new Set(lessons.map((l) => l.id)).size, lessons.length)
-  assert.equal(new Set(lessons.map((l) => l.situations[0].body.join())).size, lessons.length)
+  assert.equal(
+    new Set(lessons.map((l) => l.situations[0].example.body.join())).size,
+    lessons.length,
+  )
   assert.equal(new Set(testSituations.map((s) => s.id)).size, 12)
-  for (const s of [...lessons.flatMap((l) => l.situations), ...testSituations]) {
+  for (const s of [
+    ...lessons.flatMap((l) => l.situations.flatMap((s) => [s.example, s.question])),
+    ...testSituations,
+  ]) {
     assert.ok(s.body.length && s.signals.length && s.explanation)
+  }
+})
+
+test('all lessons contain six distinct, complete cases with both legitimate and phishing examples', () => {
+  const cases = lessons.flatMap((lesson) => lesson.situations)
+  assert.equal(cases.length, 48)
+  assert.equal(new Set(cases.map((s) => s.id)).size, cases.length)
+  const messages = [...cases.flatMap((s) => [s.example, s.question]), ...testSituations]
+  assert.equal(messages.length, 108)
+  assert.equal(new Set(messages.map((s) => s.id)).size, messages.length)
+  assert.equal(new Set(messages.map((s) => s.body.join('\n'))).size, messages.length)
+  for (const lesson of lessons) {
+    assert.equal(lesson.situations.length, 6)
+    for (const part of ['example', 'question'] as const) {
+      assert.ok(lesson.situations.filter((s) => s[part].correct === 'no').length >= 2)
+      assert.ok(lesson.situations.filter((s) => s[part].correct === 'yes').length >= 2)
+    }
+    for (const situation of lesson.situations.flatMap((s) => [s.example, s.question])) {
+      assert.ok(
+        situation.title && situation.sender && situation.explanation && situation.signals.length,
+      )
+      assert.ok(situation.body.length >= 4, `${situation.title}: expected a developed message`)
+      assert.ok(situation.body.join(' ').length >= 300, `${situation.title}: message is too short`)
+      for (const term of situation.emphasis ?? []) {
+        assert.ok(
+          situation.body.some((p) => p.includes(term)),
+          `${lesson.name}: missing highlighted phrase ${term}`,
+        )
+      }
+    }
+  }
+})
+
+test('returning to an earlier case preserves its answer, revealed signals and total progress', () => {
+  const lesson = lessons[5]
+  let state = reduce(createInitialState(), { type: 'openLesson', lessonId: 6, restart: false })
+  state = reduce(state, {
+    type: 'session',
+    lessonId: 6,
+    session: {
+      ...state.sessions[6],
+      step: 'feedback',
+      signals: true,
+      answer: 'yes',
+    },
+  })
+  state = reduce(state, {
+    type: 'session',
+    lessonId: 6,
+    session: visitLessonCase(lesson, state.sessions[6], 1),
+  })
+  assert.equal(state.sessions[6].answer, null)
+  assert.equal(state.sessions[6].signals, false)
+  assert.equal(getLessonProgress(lesson, state.sessions[6]), 1)
+  state = reduce(state, {
+    type: 'session',
+    lessonId: 6,
+    session: visitLessonCase(lesson, state.sessions[6], 0),
+  })
+  assert.equal(state.sessions[6].step, 'analysis')
+  assert.equal(state.sessions[6].answer, 'yes')
+  assert.equal(state.sessions[6].signals, true)
+  assert.equal(getLessonProgress(lesson, state.sessions[6]), 1)
+})
+
+test('a lesson completes only after all six cases; wrong and unsure answers still count as practice', () => {
+  const lesson = lessons[5]
+  let state = reduce(createInitialState(), { type: 'openLesson', lessonId: 6, restart: false })
+  assert.equal(
+    reduce(state, { type: 'completeLesson', lessonId: 6 }).completedLessons.includes(6),
+    false,
+  )
+  // Being on the final screen alone must not manufacture completion.
+  const incomplete = reduce(state, {
+    type: 'session',
+    lessonId: 6,
+    session: { ...createSession(), index: 5, step: 'feedback', answer: 'unsure' },
+  })
+  assert.equal(
+    reduce(incomplete, { type: 'completeLesson', lessonId: 6 }).completedLessons.includes(6),
+    false,
+  )
+  for (let index = 0; index < lesson.situations.length; index++) {
+    state = reduce(state, {
+      type: 'session',
+      lessonId: 6,
+      session: {
+        ...state.sessions[6],
+        step: 'feedback',
+        answer: index % 2 ? 'unsure' : 'no',
+      },
+    })
+    assert.equal(getLessonProgress(lesson, state.sessions[6]), index + 1)
+    if (index < lesson.situations.length - 1) {
+      assert.equal(
+        reduce(state, { type: 'completeLesson', lessonId: 6 }).completedLessons.includes(6),
+        false,
+      )
+      state = reduce(state, {
+        type: 'session',
+        lessonId: 6,
+        session: visitLessonCase(lesson, state.sessions[6], index + 1),
+      })
+    }
+  }
+  state = reduce(state, { type: 'completeLesson', lessonId: 6 })
+  assert.equal(state.completedLessons.includes(6), true)
+  state = reduce(state, { type: 'openLesson', lessonId: 6, restart: true })
+  assert.equal(getLessonProgress(lesson, state.sessions[6]), 0)
+  assert.equal(state.sessions[6].history, undefined)
+})
+
+test('a saved multi-case session resumes the current case and retains previous cases', () => {
+  const lesson = lessons[1]
+  let state = reduce(createInitialState(), { type: 'openLesson', lessonId: 2, restart: false })
+  state = reduce(state, {
+    type: 'session',
+    lessonId: 2,
+    session: { ...state.sessions[2], step: 'feedback', answer: 'yes', signals: true },
+  })
+  state = reduce(state, {
+    type: 'session',
+    lessonId: 2,
+    session: { ...visitLessonCase(lesson, state.sessions[2], 1), step: 'question' },
+  })
+  const restored = restoreState(JSON.stringify(state), lessons, testSituations)
+  assert.deepEqual(restored, state)
+  assert.equal(restored.sessions[2].index, 1)
+  assert.equal(restored.sessions[2].step, 'question')
+  assert.equal(getLessonProgress(lesson, restored.sessions[2]), 1)
+  const invalid = restoreState(
+    JSON.stringify({
+      sessions: {
+        2: {
+          ...createSession(),
+          history: { 999: { answer: 'yes' }, 2: { answer: 'invalid', step: 'feedback' } },
+        },
+      },
+    }),
+    lessons,
+    testSituations,
+  )
+  assert.equal(invalid.sessions[2].history?.[999], undefined)
+  assert.equal(getLessonProgress(lesson, invalid.sessions[2]), 0)
+})
+
+test('all eight lessons advance through six cases and unlock the test only after finishing', () => {
+  let state = createInitialState()
+  for (const lesson of lessons) {
+    state = reduce(state, { type: 'openLesson', lessonId: lesson.id, restart: true })
+    const visited: number[] = []
+    for (let index = 0; index < lesson.situations.length; index++) {
+      const session = state.sessions[lesson.id]
+      assert.equal(session.index, index)
+      visited.push(lesson.situations[session.index].id)
+      state = reduce(state, {
+        type: 'session',
+        lessonId: lesson.id,
+        session: {
+          ...session,
+          step: 'feedback',
+          answer: lesson.situations[index].question.correct,
+        },
+      })
+      if (index + 1 < lesson.situations.length) {
+        state = reduce(state, {
+          type: 'session',
+          lessonId: lesson.id,
+          session: visitLessonCase(lesson, state.sessions[lesson.id], index + 1),
+        })
+      }
+    }
+    assert.equal(new Set(visited).size, 6)
+    assert.equal(isTestUnlocked(state, lessons), false)
+    state = reduce(state, { type: 'completeLesson', lessonId: lesson.id })
+    assert.equal(state.completedLessons.includes(lesson.id), true)
+  }
+  assert.equal(isTestUnlocked(state, lessons), true)
+})
+
+test('learning uses an independent question and its feedback, even when its answer differs from the example', () => {
+  for (const unit of lessons.flatMap((lesson) => lesson.situations)) {
+    assert.equal(getLearningSituation(unit, 'analysis'), unit.example)
+    assert.equal(getLearningSituation(unit, 'question'), unit.question)
+    assert.equal(getLearningSituation(unit, 'feedback'), unit.question)
+    assert.notDeepEqual(unit.question.body, unit.example.body)
+  }
+  const unit = lessons[0].situations[0]
+  assert.notEqual(unit.example.correct, unit.question.correct)
+})
+
+test('answers to old learning messages are cleared while test answers and achievements are preserved', () => {
+  const unit = lessons[0].situations[0]
+  for (const questionId of [undefined, -1]) {
+    const old = {
+      ...unlocked(),
+      testAnswers: answersWithScore(10),
+      testPassed: true,
+      sessions: {
+        1: {
+          ...createSession(),
+          step: 'feedback',
+          answer: 'yes',
+          signals: true,
+          questionId,
+          history: { [unit.id]: { step: 'feedback', answer: 'yes', signals: true, questionId } },
+        },
+      },
+    }
+    const restored = restoreState(JSON.stringify(old), lessons, testSituations)
+    assert.equal(restored.sessions[1].step, 'question')
+    assert.equal(restored.sessions[1].answer, null)
+    assert.equal(restored.sessions[1].signals, true)
+    assert.equal(restored.sessions[1].history?.[unit.id]?.answer, null)
+    assert.equal(getLessonProgress(lessons[0], restored.sessions[1]), 0)
+    assert.deepEqual(restored.testAnswers, old.testAnswers)
+    assert.deepEqual(restored.completedLessons, old.completedLessons)
+    assert.equal(restored.testPassed, true)
   }
 })

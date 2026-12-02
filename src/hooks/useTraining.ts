@@ -1,5 +1,5 @@
 import { useEffect, useReducer, useState } from 'react'
-import { lessons } from '../data/lessons'
+import { lessons } from '../data/lessons/index.ts'
 import { testSituations } from '../data/testSituations'
 import { createInitialState, restoreState, STORAGE_KEY, updateTraining } from '../domain/training'
 

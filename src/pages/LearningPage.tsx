@@ -2,7 +2,7 @@ import { MessageCard } from '../components/MessageCard'
 import { AnswerOptions } from '../components/training/AnswerOptions'
 import { SignalExplanation } from '../components/training/SignalExplanation'
 import { Button, Card, Heading, Notification, Progress } from '../components/ui'
-import { createSession } from '../domain/training'
+import { getLearningSituation, getLessonProgress, visitLessonCase } from '../domain/training'
 import type { Lesson, LessonSession } from '../domain/types'
 
 export function LearningPage({
@@ -18,26 +18,31 @@ export function LearningPage({
   onBack: () => void
   onComplete: () => void
 }) {
-  const situation = lesson.situations[session.index]
   const { step, signals, answer } = session
+  const situation = getLearningSituation(lesson.situations[session.index], step)
   const correct = answer === situation.correct
-  const completed = session.index + (step === 'feedback' ? 1 : 0)
+  const completed = getLessonProgress(lesson, session)
   const back = () => {
     if (step === 'feedback') onSession({ ...session, step: 'question' })
     else if (step === 'question') onSession({ ...session, step: 'analysis' })
-    else if (session.index > 0) onSession({ ...createSession(), index: session.index - 1 })
+    else if (session.index > 0) onSession(visitLessonCase(lesson, session, session.index - 1))
     else onBack()
   }
   const next = () => {
     if (session.index + 1 === lesson.situations.length) onComplete()
-    else onSession({ ...createSession(), index: session.index + 1 })
+    else onSession(visitLessonCase(lesson, session, session.index + 1))
   }
   return (
     <section className="page">
       <div className="title-row">
-        <Heading>
-          Lekcia {lesson.id}: {lesson.name}
-        </Heading>
+        <div>
+          <Heading>
+            Lekcia {lesson.id}: {lesson.name}
+          </Heading>
+          <p className="case-label">
+            Situácia {session.index + 1} z {lesson.situations.length}: {situation.title}
+          </p>
+        </div>
         <Progress
           value={(completed / lesson.situations.length) * 100}
           label={`${completed} z ${lesson.situations.length} ${lesson.situations.length === 1 ? 'situácie' : 'situácií'}`}
