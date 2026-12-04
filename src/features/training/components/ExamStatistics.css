@@ -73,38 +73,40 @@
 }
 .exam-questions {
     display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
     margin: 0;
     padding: 0;
     list-style: none;
-    border: 1px solid var(--sds-color-border);
-    border-radius: 12px;
-    overflow: hidden;
-    background: var(--sds-color-white);
 }
 .exam-question {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 120px 160px;
+    grid-template-columns: 18px minmax(0, 1fr) auto;
     align-items: center;
-    gap: 12px;
-    min-height: 52px;
-    padding: 6px 12px;
-}
-.exam-question + .exam-question {
-    border-top: 1px solid var(--sds-color-border);
+    gap: 8px;
+    min-height: 56px;
+    padding: 10px;
+    border: 1px solid var(--sds-color-border);
+    border-radius: 12px;
+    background: var(--sds-color-white);
 }
 .exam-question__title {
+    min-width: 0;
     font-weight: 500;
+    overflow-wrap: anywhere;
 }
 .exam-question__status {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: var(--sds-font-control);
+    justify-content: center;
 }
 .exam-question__status > svg {
     flex: none;
-    width: 18px;
-    height: 18px;
+    width: 16px;
+    height: 16px;
+}
+.exam-question__status--correct {
+    color: var(--sds-color-green-800);
 }
 .exam-question__status--incorrect {
     color: var(--sds-color-red-700);
@@ -114,16 +116,14 @@
     min-height: 36px;
     padding: 6px 12px;
 }
+@media (max-width: 600px) {
+    .exam-questions {
+        grid-template-columns: 1fr;
+    }
+}
 @media (max-width: 560px) {
     .exam-result {
         padding: 16px;
-    }
-    .exam-question {
-        grid-template-columns: minmax(0, 1fr) auto;
-    }
-    .exam-question .sds-button {
-        grid-column: 1 / -1;
-        justify-self: start;
     }
 }
 @media (pointer: coarse) {

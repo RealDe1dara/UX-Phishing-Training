@@ -67,24 +67,33 @@
 .statistics-summary {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-}
-.statistics-summary > div {
-    display: grid;
-    gap: 8px;
-    padding: 16px;
+    gap: 24px;
+    padding: 16px 20px;
     border: 1px solid var(--sds-color-border);
     border-radius: 12px;
     background: var(--sds-color-white);
 }
-.statistics-summary span,
+.statistics-summary > div {
+    display: grid;
+    align-content: start;
+    gap: 4px;
+}
+.statistics-summary > div > span,
 .statistics-note {
     font-size: var(--sds-font-control);
     color: var(--sds-color-muted);
 }
 .statistics-summary strong {
+    color: var(--sds-color-brand-900);
     font-family: var(--sds-font-display);
-    font-size: 22px;
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 1.25;
+    font-variant-numeric: tabular-nums;
+}
+.statistics-summary strong > span {
+    font-size: 18px;
+    font-weight: 400;
 }
 .statistics-note {
     margin: 0;

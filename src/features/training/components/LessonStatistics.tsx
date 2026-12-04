@@ -19,13 +19,15 @@ export function LessonStatistics({
                 <div>
                     <span>Dokončené lekcie</span>
                     <strong>
-                        {statistics.completedLessons} z {statistics.totalLessons}
+                        {statistics.completedLessons}
+                        <span> z {statistics.totalLessons}</span>
                     </strong>
                 </div>
                 <div>
                     <span>Zaznamenané cvičné odpovede</span>
                     <strong>
-                        {statistics.practiceAnswered} z {statistics.practiceTotal}
+                        {statistics.practiceAnswered}
+                        <span> z {statistics.practiceTotal}</span>
                     </strong>
                 </div>
             </div>

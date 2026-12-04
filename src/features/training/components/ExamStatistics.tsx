@@ -76,26 +76,28 @@ export function ExamStatistics({
                     <ul className="exam-questions">
                         {result.questions.map((question) => (
                             <li key={question.id} className="exam-question">
-                                <span className="exam-question__title">{question.title}</span>
                                 <span
-                                    className={`exam-question__status ${question.correct ? '' : 'exam-question__status--incorrect'}`}
+                                    className={`exam-question__status exam-question__status--${question.correct ? 'correct' : 'incorrect'}`}
+                                    role="img"
+                                    aria-label={
+                                        question.correct ? 'Správna odpoveď' : 'Nesprávna odpoveď'
+                                    }
                                 >
                                     {question.correct ? (
                                         <FaCheck size={18} aria-hidden="true" focusable="false" />
                                     ) : (
                                         <FaTimes size={18} aria-hidden="true" focusable="false" />
                                     )}
-                                    {question.correct ? 'Správne' : 'Nesprávne'}
                                 </span>
-                                {!question.correct && (
-                                    <Button
-                                        variant="subtle"
-                                        onClick={() => onOpenLesson(question.lessonId)}
-                                        aria-label={`Otvoriť lekciu ${question.lessonId}: ${question.lessonName}`}
-                                    >
-                                        Otvoriť lekciu
-                                    </Button>
-                                )}
+                                <span className="exam-question__title">{question.title}</span>
+                                <Button
+                                    variant="subtle"
+                                    onClick={() => onOpenLesson(question.lessonId)}
+                                    aria-label={`Zopakovať lekciu ${question.lessonId}: ${question.lessonName}`}
+                                    title={question.lessonName}
+                                >
+                                    Zopakovať
+                                </Button>
                             </li>
                         ))}
                     </ul>
