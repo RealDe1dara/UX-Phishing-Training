@@ -1,4 +1,5 @@
-import {Button, Heading, Icon, Notification} from '../../../components/index'
+import {FaCheck, FaTimes} from 'react-icons/fa'
+import {Button, Heading, Notification} from '../../../components/index'
 import type {TrainingStatistics} from '../domain/statistics'
 import './ExamStatistics.css'
 
@@ -46,7 +47,19 @@ export function ExamStatistics({
                                         <span
                                             className={`exam-result__status exam-result__status--${result.passed ? 'success' : 'failure'}`}
                                         >
-                                            <Icon name={result.passed ? 'check' : 'cross'} />
+                                            {result.passed ? (
+                                                <FaCheck
+                                                    size={16}
+                                                    aria-hidden="true"
+                                                    focusable="false"
+                                                />
+                                            ) : (
+                                                <FaTimes
+                                                    size={16}
+                                                    aria-hidden="true"
+                                                    focusable="false"
+                                                />
+                                            )}
                                             {result.passed ? 'Splnený' : 'Nesplnený'}
                                         </span>
                                     </div>
@@ -67,7 +80,11 @@ export function ExamStatistics({
                                 <span
                                     className={`exam-question__status ${question.correct ? '' : 'exam-question__status--incorrect'}`}
                                 >
-                                    <Icon name={question.correct ? 'check' : 'cross'} />
+                                    {question.correct ? (
+                                        <FaCheck size={18} aria-hidden="true" focusable="false" />
+                                    ) : (
+                                        <FaTimes size={18} aria-hidden="true" focusable="false" />
+                                    )}
                                     {question.correct ? 'Správne' : 'Nesprávne'}
                                 </span>
                                 {!question.correct && (

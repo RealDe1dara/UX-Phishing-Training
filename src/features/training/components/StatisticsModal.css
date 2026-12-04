@@ -20,7 +20,8 @@
     background: var(--sds-color-brand-100);
     font-size: var(--sds-font-control);
 }
-.statistics-demo-notice .ui-icon {
+.statistics-demo-notice > svg {
+    flex: none;
     width: 18px;
     height: 18px;
     margin-top: 1px;

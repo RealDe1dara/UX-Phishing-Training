@@ -1,5 +1,6 @@
 import {useState} from 'react'
-import {Button, Heading, Icon, Modal, Notification} from '../../../components/index'
+import {FaInfoCircle} from 'react-icons/fa'
+import {Button, Heading, Modal, Notification} from '../../../components/index'
 import {lessons} from '../data/lessons/index.ts'
 import {testSituations} from '../data/testSituations'
 import {getTrainingStatistics} from '../domain/statistics'
@@ -28,7 +29,7 @@ export function StatisticsModal({
             <Heading level={2}>Štatistiky</Heading>
             {demo && (
                 <Notification tone="neutral" className="statistics-demo-notice" role="note">
-                    <Icon name="info" />
+                    <FaInfoCircle size={18} aria-hidden="true" focusable="false" />
                     <span>
                         Zobrazené sú dočasné demo údaje. Váš uložený postup zostáva zachovaný.
                     </span>

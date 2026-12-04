@@ -66,7 +66,8 @@
     color: var(--sds-color-red-700);
     background: var(--sds-color-red-100);
 }
-.exam-result__status .ui-icon {
+.exam-result__status > svg {
+    flex: none;
     width: 16px;
     height: 16px;
 }
@@ -100,7 +101,8 @@
     gap: 6px;
     font-size: var(--sds-font-control);
 }
-.exam-question__status .ui-icon {
+.exam-question__status > svg {
+    flex: none;
     width: 18px;
     height: 18px;
 }

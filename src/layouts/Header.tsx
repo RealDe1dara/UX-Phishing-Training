@@ -1,5 +1,6 @@
 import type {ReactNode} from 'react'
-import {Button, Icon} from '../components/index'
+import {FaChartBar, FaQuestion} from 'react-icons/fa'
+import {Button} from '../components/index'
 import './Header.css'
 
 export function Header({
@@ -46,7 +47,7 @@ export function Header({
                     title="Štatistiky"
                     onClick={onStatistics}
                 >
-                    <Icon name="chart" />
+                    <FaChartBar size={24} aria-hidden="true" focusable="false" />
                 </Button>
                 <Button
                     className="header-icon-button"
@@ -54,7 +55,9 @@ export function Header({
                     aria-label="Otvoriť pomoc"
                     onClick={onHelp}
                 >
-                    <Icon name="help" />
+                    <span className="header-help-icon" aria-hidden="true">
+                        <FaQuestion size={12} focusable="false" />
+                    </span>
                 </Button>
             </div>
         </header>
