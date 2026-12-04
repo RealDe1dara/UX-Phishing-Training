@@ -45,6 +45,12 @@ Styles are co-located with their owners (`Button.tsx` + `Button.css`, `Header.ts
 
 No routing library, API client or additional UI framework is needed. Add shared hooks/types/utils or feature API folders when there is code that belongs there.
 
+## Presentation shortcuts
+
+Open **Testovanie** in the header to load a temporary demo: PP01 lesson completion, a locked or unlocked test, an incomplete test (11/12 answered), PP02 failure (9/12 correct), success (10/12) or a perfect score (12/12).
+
+For **PP02**, select **PP02 · Neúspešný test · 9/12**, press **Vyhodnotiť test**, then **Pozrieť si chyby**. Results and review use the normal application flow. **Ukončiť demo** returns to your real progress. Demo changes are not saved to localStorage; reloading also restores real progress. Shortcuts are available in production previews for teacher presentations.
+
 ## Content and behavior
 
 - Eight lessons each contain six units: **48 worked examples and 48 independent practice questions**. Each pair covers the same topic using different messages, with its own answers, signals and explanations.

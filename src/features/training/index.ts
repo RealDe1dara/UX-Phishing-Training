@@ -11,3 +11,6 @@ export {createSession} from './domain/lessonProgress'
 export {evaluateTest} from './domain/scoring'
 export {isTestUnlocked} from './domain/trainingState'
 export {useTraining} from './hooks/useTraining'
+
+export {DemoControls} from './components/DemoControls'
+export type {DemoScenario} from './types/demo'

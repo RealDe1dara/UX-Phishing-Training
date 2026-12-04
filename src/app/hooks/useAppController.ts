@@ -1,3 +1,4 @@
+import type {DemoScenario} from '../../features/training/index'
 import {
     createSession,
     evaluateTest,
@@ -11,7 +12,7 @@ import {useAppNavigation} from './useAppNavigation'
 
 // Connect persistent training state to navigation; rendering stays in app components.
 export function useAppController() {
-    const {state, dispatch, storageUnavailable} = useTraining()
+    const {state, dispatch, storageUnavailable, demoScenario, startDemo, endDemo} = useTraining()
     const unlocked = isTestUnlocked(state, lessons)
     const result = evaluateTest(testSituations, state.testAnswers)
     const {view, overlay, setOverlay, navigate, goHome, restartTest, startReview} =
@@ -123,6 +124,22 @@ export function useAppController() {
     return {
         screen,
         dialog,
+        demoProps: {
+            scenario: demoScenario,
+            onSelect: (scenario: DemoScenario) => {
+                startDemo(scenario)
+                const lesson = lessons.find((lesson) => lesson.id === 6) ?? lessons[0]
+                navigate(
+                    scenario === 'learning' && lesson
+                        ? {page: 'learning', id: lesson.id}
+                        : {page: 'test', id: null},
+                )
+            },
+            onExit: () => {
+                endDemo()
+                goHome()
+            },
+        },
         layoutProps: {
             active:
                 view.page === 'home' || view.page === 'learning'
@@ -131,7 +148,11 @@ export function useAppController() {
             onHome: goHome,
             onTest: openTest,
             onHelp: () => setOverlay('help'),
-            locationKey: JSON.stringify(view) + (session?.step ?? '') + (session?.index ?? ''),
+            locationKey:
+                JSON.stringify(view) +
+                (session?.step ?? '') +
+                (session?.index ?? '') +
+                (demoScenario ?? ''),
             storageUnavailable,
         },
     }

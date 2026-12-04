@@ -75,3 +75,28 @@
         font-size: 14px;
     }
 }
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: none;
+}
+@media (max-width: 560px) {
+    .app-header--tools {
+        flex-wrap: wrap;
+        row-gap: 0;
+    }
+    .app-header--tools nav {
+        order: 2;
+        flex: 1 0 100%;
+        padding-top: 0;
+    }
+    .app-header--tools nav .sds-button {
+        flex: 1;
+    }
+    .app-header--tools .header-actions {
+        min-height: 56px;
+        margin-left: auto;
+    }
+}
