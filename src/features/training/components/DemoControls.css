@@ -50,7 +50,7 @@
     padding: 16px;
     border: 1px solid var(--sds-color-border);
     border-radius: 16px;
-    background: var(--sds-color-white);
+    background: var(--sds-color-surface-low);
     box-shadow: var(--sds-shadow-dialog);
 }
 .demo-controls__panel > p {

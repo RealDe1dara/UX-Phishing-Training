@@ -21,7 +21,7 @@
     z-index: 60;
     transform: translateY(-200%);
     padding: 10px 16px;
-    background: var(--sds-color-white);
+    background: var(--sds-color-surface-low);
     color: var(--sds-color-brand-800);
     font-size: var(--sds-font-control);
 }

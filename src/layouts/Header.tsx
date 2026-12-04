@@ -10,6 +10,7 @@ export function Header({
     onHelp,
     onStatistics,
     tools,
+    themeControl,
 }: {
     active: 'learning' | 'test'
     onHome: () => void
@@ -17,6 +18,7 @@ export function Header({
     onHelp: () => void
     onStatistics: () => void
     tools?: ReactNode
+    themeControl?: ReactNode
 }) {
     return (
         <header className={`app-header ${tools ? 'app-header--tools' : ''}`}>
@@ -49,6 +51,7 @@ export function Header({
                 >
                     <FaChartBar size={24} aria-hidden="true" focusable="false" />
                 </Button>
+                {themeControl}
                 <Button
                     className="header-icon-button"
                     variant="subtle"

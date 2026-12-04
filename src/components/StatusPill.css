@@ -5,7 +5,7 @@
     padding: 4px 12px;
     border-radius: 8px;
     background: var(--sds-color-green-500);
-    color: var(--sds-color-brand-900);
+    color: var(--sds-color-on-status);
     font-size: var(--sds-font-caption);
     font-weight: 500;
 }

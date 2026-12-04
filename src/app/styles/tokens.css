@@ -1,5 +1,12 @@
 /* Original palette with typography and dimensions adapted from the v1 prototype. */
 :root {
+    color-scheme: light;
+    --sds-color-on-primary: #ffffff;
+    --sds-color-on-status: #1e1e1e;
+    --sds-color-nav-active: #1e1e1e0a;
+    --sds-color-hover: #1e1e1e14;
+    --sds-color-pressed: #1e1e1e29;
+    --sds-color-disabled: #777777;
     --sds-color-brand-100: #f5f5f5;
     --sds-color-brand-300: #d9d9d9;
     --sds-color-brand-400: #b3b3b3;
@@ -45,4 +52,38 @@
     --sds-shadow-card: 0 1px 2px #0000001f, 0 1px 3px 1px #0000000f;
     --sds-shadow-dialog: 0 4px 8px 3px #00000026, 0 1px 3px #0000004d;
     --app-header-height: 72px;
+}
+
+:root[data-theme='dark'] {
+    color-scheme: dark;
+    --sds-color-brand-100: #2a2a2a;
+    --sds-color-brand-300: #181818;
+    --sds-color-brand-400: #737373;
+    --sds-color-brand-800: #e0e0e0;
+    --sds-color-brand-900: #f0f0f0;
+    --sds-color-muted: #b3b3b3;
+    --sds-color-border: #454545;
+    --sds-color-border-strong: #858585;
+    --sds-color-primary-hover: #ffffff;
+    --sds-color-on-primary: #1e1e1e;
+    --sds-color-primary-container: #303030;
+    --sds-color-on-primary-container: #f0f0f0;
+    --sds-color-secondary-container: #3a3a3a;
+    --sds-color-surface-low: #242424;
+    --sds-color-surface-high: #303030;
+    --sds-color-green-100: #153824;
+    --sds-color-green-800: #8de0ad;
+    --sds-color-red-100: #412321;
+    --sds-color-red-700: #ffa49c;
+    --sds-color-yellow-100: #3d331a;
+    --sds-color-yellow-900: #f0ce7d;
+    --sds-color-success-border: #659e7a;
+    --sds-color-danger-border: #c97b75;
+    --sds-color-warning-border: #b49b5b;
+    --sds-color-focus: #8de0ad;
+    --sds-color-overlay: #000000b3;
+    --sds-color-nav-active: #ffffff0a;
+    --sds-color-hover: #ffffff14;
+    --sds-color-pressed: #ffffff29;
+    --sds-color-disabled: #999999;
 }

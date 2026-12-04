@@ -2,6 +2,7 @@ import {DemoControls} from '../features/training/index'
 import {MainLayout} from '../layouts/MainLayout'
 import {AppOverlays} from './components/AppOverlays'
 import {AppScreens} from './components/AppScreens'
+import {ThemeToggle} from './components/ThemeToggle'
 import {useAppController} from './hooks/useAppController'
 
 export default function App() {
@@ -9,6 +10,7 @@ export default function App() {
     return (
         <MainLayout
             {...layoutProps}
+            themeControl={<ThemeToggle />}
             tools={<DemoControls {...demoProps} />}
             overlays={<AppOverlays dialog={dialog} />}
         >

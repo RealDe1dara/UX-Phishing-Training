@@ -4,7 +4,7 @@
     padding: 16px 20px;
     border: 1px solid var(--sds-color-border);
     border-radius: 12px;
-    background: var(--sds-color-white);
+    background: var(--sds-color-surface-low);
     color: var(--sds-color-brand-900);
 }
 .exam-result__metrics {
@@ -88,7 +88,7 @@
     padding: 10px;
     border: 1px solid var(--sds-color-border);
     border-radius: 12px;
-    background: var(--sds-color-white);
+    background: var(--sds-color-surface-low);
 }
 .exam-question__title {
     min-width: 0;

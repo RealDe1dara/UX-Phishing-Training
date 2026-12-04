@@ -18,7 +18,7 @@
         box-shadow 180ms ease;
 }
 .sds-button--primary {
-    color: var(--sds-color-white);
+    color: var(--sds-color-on-primary);
     border-color: var(--sds-color-brand-800);
     background: var(--sds-color-brand-800);
 }
@@ -32,10 +32,10 @@
     background: transparent;
 }
 .sds-button--subtle:hover:not(:disabled) {
-    background: #1e1e1e14;
+    background: var(--sds-color-hover);
 }
 .sds-button--subtle:active:not(:disabled) {
-    background: #1e1e1e29;
+    background: var(--sds-color-pressed);
 }
 .sds-button[aria-pressed='true'] {
     background: var(--sds-color-secondary-container);
@@ -44,7 +44,7 @@
     box-shadow: inset 0 0 0 1px var(--sds-color-brand-800);
 }
 .sds-button:disabled {
-    color: #777777;
+    color: var(--sds-color-disabled);
     border-color: transparent;
     background: var(--sds-color-brand-100);
     cursor: not-allowed;

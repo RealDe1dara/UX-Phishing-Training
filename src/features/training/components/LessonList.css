@@ -12,3 +12,7 @@
 .completion-banner img {
     flex: none;
 }
+
+:root[data-theme='dark'] .completion-banner img {
+    filter: brightness(0) invert(1);
+}

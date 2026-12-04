@@ -45,7 +45,7 @@
 }
 .statistics-scroll::-webkit-scrollbar-thumb {
     background: var(--sds-color-border-strong);
-    border: 2px solid var(--sds-color-white);
+    border: 2px solid var(--sds-color-surface-low);
     border-radius: 999px;
 }
 .statistics-scroll::-webkit-scrollbar-thumb:hover {
@@ -71,7 +71,7 @@
     padding: 16px 20px;
     border: 1px solid var(--sds-color-border);
     border-radius: 12px;
-    background: var(--sds-color-white);
+    background: var(--sds-color-surface-low);
 }
 .statistics-summary > div {
     display: grid;
@@ -109,7 +109,7 @@
     padding: 16px;
     border: 1px solid var(--sds-color-border);
     border-radius: 12px;
-    background: var(--sds-color-white);
+    background: var(--sds-color-surface-low);
 }
 .statistics-row__heading,
 .statistics-row__footer {

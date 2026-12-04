@@ -1,7 +1,7 @@
 .message-card {
     min-height: 440px;
     padding: 24px;
-    background: var(--sds-color-white);
+    background: var(--sds-color-surface-low);
     box-shadow: var(--sds-shadow-card);
     font-size: var(--sds-font-body);
     line-height: 1.5;
