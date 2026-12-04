@@ -1,6 +1,8 @@
 import {Button, Card, Heading, Notification} from '../../../components/index'
 import type {Answer, Situation} from '../types/training'
 import {SignalExplanation} from './SignalExplanation'
+import '../styles/trainingLayout.css'
+import '../styles/feedback.css'
 
 export function LearningFeedback({
     situation,

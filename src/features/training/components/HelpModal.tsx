@@ -1,4 +1,5 @@
 import {Heading, Modal} from '../../../components/index'
+import './HelpModal.css'
 
 export function HelpModal({onClose}: {onClose: () => void}) {
     return (

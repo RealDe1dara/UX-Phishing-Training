@@ -1,0 +1,31 @@
+.progress-group {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+    width: 100%;
+    color: var(--sds-color-muted);
+    font-size: var(--sds-font-caption);
+    font-weight: 500;
+}
+.progress-group > span {
+    order: 2;
+    flex: none;
+    white-space: nowrap;
+}
+.progress-track {
+    order: 1;
+    flex: 1;
+    min-width: 60px;
+    height: 8px;
+    overflow: hidden;
+    border: 1px solid var(--sds-color-brand-800);
+    border-radius: 4px;
+    background: transparent;
+}
+.progress-fill {
+    height: 100%;
+    border-radius: 4px;
+    background: var(--sds-color-brand-800);
+    transition: width 240ms ease;
+}

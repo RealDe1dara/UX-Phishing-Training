@@ -1,0 +1,5 @@
+.sds-card {
+    background: var(--sds-color-surface-low);
+    border: 0;
+    border-radius: var(--sds-radius-400);
+}

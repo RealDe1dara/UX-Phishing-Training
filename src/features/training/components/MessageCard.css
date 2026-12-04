@@ -1,0 +1,36 @@
+.message-card {
+    min-height: 440px;
+    padding: 24px;
+    background: var(--sds-color-white);
+    box-shadow: var(--sds-shadow-card);
+    font-size: var(--sds-font-body);
+    line-height: 1.5;
+}
+.message-card > p {
+    margin-top: 8px;
+}
+.message-body {
+    margin-top: 16px;
+}
+.message-body p {
+    margin: 0 0 16px;
+    white-space: pre-line;
+}
+.signal {
+    color: var(--sds-color-red-700);
+    background: transparent;
+    border-radius: 4px;
+    text-decoration: underline;
+    text-decoration-color: var(--sds-color-red-700);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+}
+.message-card {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+@media (max-width: 800px) {
+    .message-card {
+        min-height: 0;
+    }
+}

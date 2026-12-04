@@ -1,4 +1,5 @@
 import type {SVGProps} from 'react'
+import './Icon.css'
 
 const paths = {
     shield: 'M12 3 4 6v6c0 4.5 8 9 8 9s8-4.5 8-9V6l-8-3Zm-3 9 2 2 4-4',

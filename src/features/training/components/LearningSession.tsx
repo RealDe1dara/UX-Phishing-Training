@@ -6,6 +6,8 @@ import {LearningAnalysis} from './LearningAnalysis'
 import {LearningFeedback} from './LearningFeedback'
 import {LearningQuestion} from './LearningQuestion'
 import {MessageCard} from './MessageCard'
+import '../styles/trainingLayout.css'
+import './LearningSession.css'
 
 export function LearningSession({
     lesson,

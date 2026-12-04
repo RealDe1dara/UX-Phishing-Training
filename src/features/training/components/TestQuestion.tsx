@@ -3,6 +3,7 @@ import {Button, Heading} from '../../../components/index'
 import type {Answer, Answers, Situation} from '../types/training'
 import {AnswerOptions} from './AnswerOptions'
 import {MessageCard} from './MessageCard'
+import '../styles/trainingLayout.css'
 
 export function TestQuestion({
     situation,

@@ -1,0 +1,21 @@
+.lock-notice {
+    margin-bottom: 16px;
+}
+.locked-list {
+    opacity: 0.48;
+}
+.submit-row {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 24px;
+}
+.submit-row .sds-button {
+    width: auto;
+}
+@media (max-width: 560px) {
+    .submit-row .sds-button {
+        flex: 1 1 auto;
+    }
+}

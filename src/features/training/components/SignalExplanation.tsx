@@ -1,5 +1,6 @@
 import {Heading} from '../../../components/index'
 import type {Situation} from '../types/training.ts'
+import './SignalExplanation.css'
 
 export function SignalExplanation({situation}: {situation: Situation}) {
     return (

@@ -1,0 +1,32 @@
+.sds-notification {
+    display: grid;
+    gap: 4px;
+    padding: 16px 24px;
+    border-radius: var(--sds-radius-200);
+    font-size: var(--sds-font-body);
+    line-height: 1.5;
+}
+.sds-notification--positive {
+    color: var(--sds-color-green-800);
+    background: var(--sds-color-green-100);
+}
+.sds-notification--danger {
+    color: var(--sds-color-red-700);
+    background: var(--sds-color-red-100);
+}
+.sds-notification--warning {
+    color: var(--sds-color-yellow-900);
+    background: var(--sds-color-yellow-100);
+}
+.sds-notification--neutral {
+    color: var(--sds-color-brand-900);
+    background: var(--sds-color-surface-high);
+}
+.sds-notification > strong {
+    font-size: var(--sds-font-control);
+    letter-spacing: 0.1px;
+}
+.sds-notification .sds-heading--3 {
+    font-size: 22px;
+    line-height: 28px;
+}

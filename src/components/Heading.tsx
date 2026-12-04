@@ -1,4 +1,5 @@
 import type {HTMLAttributes} from 'react'
+import './Heading.css'
 
 export function Heading({
     level = 1,

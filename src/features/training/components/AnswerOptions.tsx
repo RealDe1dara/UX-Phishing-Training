@@ -1,5 +1,6 @@
 import {Button, Card, Heading} from '../../../components/index'
 import type {Answer} from '../types/training.ts'
+import './AnswerOptions.css'
 
 export function AnswerOptions({
     onAnswer,

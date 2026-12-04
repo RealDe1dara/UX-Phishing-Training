@@ -1,6 +1,7 @@
 import {Button} from '../../../components/index'
 import type {Answer} from '../types/training'
 import {AnswerOptions} from './AnswerOptions'
+import '../styles/trainingLayout.css'
 
 export function LearningQuestion({
     selected,

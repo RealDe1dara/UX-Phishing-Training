@@ -1,0 +1,15 @@
+.list-marker {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-weight: 500;
+    background: var(--sds-color-primary-container);
+    color: var(--sds-color-on-primary-container);
+}
+.list-marker--complete {
+    background: var(--sds-color-brand-800);
+    color: var(--sds-color-white);
+}

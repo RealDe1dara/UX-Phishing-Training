@@ -1,0 +1,14 @@
+.completion-banner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 24px;
+    padding: 16px;
+    border-radius: 12px;
+    color: var(--sds-color-green-800);
+    background: var(--sds-color-green-100);
+    font-size: var(--sds-font-body);
+}
+.completion-banner img {
+    flex: none;
+}

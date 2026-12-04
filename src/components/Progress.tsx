@@ -1,3 +1,5 @@
+import './Progress.css'
+
 export function Progress({value, label}: {value: number; label: string}) {
     return (
         <div className="progress-group">

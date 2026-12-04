@@ -1,0 +1,57 @@
+.sds-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    width: 100%;
+    padding: 8px 24px;
+    border: 1px solid var(--sds-color-border-strong);
+    border-radius: 20px;
+    font-family: var(--sds-font-family);
+    font-size: var(--sds-font-control);
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.1px;
+    cursor: pointer;
+    transition:
+        background-color 180ms ease,
+        box-shadow 180ms ease;
+}
+.sds-button--primary {
+    color: var(--sds-color-white);
+    border-color: var(--sds-color-brand-800);
+    background: var(--sds-color-brand-800);
+}
+.sds-button--primary:hover:not(:disabled) {
+    background: var(--sds-color-primary-hover);
+    border-color: var(--sds-color-primary-hover);
+    box-shadow: var(--sds-shadow-card);
+}
+.sds-button--subtle {
+    color: var(--sds-color-brand-800);
+    background: transparent;
+}
+.sds-button--subtle:hover:not(:disabled) {
+    background: #1e1e1e14;
+}
+.sds-button--subtle:active:not(:disabled) {
+    background: #1e1e1e29;
+}
+.sds-button[aria-pressed='true'] {
+    background: var(--sds-color-secondary-container);
+    color: var(--sds-color-on-primary-container);
+    border-color: var(--sds-color-brand-800);
+    box-shadow: inset 0 0 0 1px var(--sds-color-brand-800);
+}
+.sds-button:disabled {
+    color: #777777;
+    border-color: transparent;
+    background: var(--sds-color-brand-100);
+    cursor: not-allowed;
+    box-shadow: none;
+}
+@media (pointer: coarse) {
+    .sds-button {
+        min-height: 44px;
+    }
+}

@@ -1,4 +1,5 @@
 import {Button, Heading, Modal, Notification} from '../../../components/index'
+import './ResultModal.css'
 
 export function ResultModal({
     kind,

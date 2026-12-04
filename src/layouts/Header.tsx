@@ -1,4 +1,5 @@
 import {Button, Icon} from '../components/index'
+import './Header.css'
 
 export function Header({
     active,

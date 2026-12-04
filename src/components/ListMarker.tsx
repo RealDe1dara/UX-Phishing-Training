@@ -1,4 +1,5 @@
 import {Icon} from './Icon'
+import './ListMarker.css'
 
 export function ListMarker({number, complete = false}: {number: number; complete?: boolean}) {
     return (

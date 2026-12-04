@@ -1,0 +1,11 @@
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 4px 12px;
+    border-radius: 8px;
+    background: var(--sds-color-green-500);
+    color: var(--sds-color-brand-900);
+    font-size: var(--sds-font-caption);
+    font-weight: 500;
+}

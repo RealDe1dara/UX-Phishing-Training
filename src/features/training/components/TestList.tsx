@@ -3,6 +3,8 @@ import {Button, Heading, ListMarker, Notification, StatusPill} from '../../../co
 import {lessons} from '../data/lessons/index.ts'
 import {testSituations} from '../data/testSituations'
 import type {Answers} from '../types/training'
+import '../styles/trainingList.css'
+import './TestList.css'
 
 export function TestList({
     unlocked,

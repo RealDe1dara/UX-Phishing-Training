@@ -1,0 +1,14 @@
+.feedback-card {
+    padding: 20px 24px;
+    font-size: var(--sds-font-body);
+    line-height: 1.5;
+}
+.feedback-card .sds-heading:not(:first-child) {
+    margin-top: 20px;
+}
+.feedback-card ul {
+    margin-top: 8px;
+}
+.feedback-card {
+    overflow-wrap: anywhere;
+}

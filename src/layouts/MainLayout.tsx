@@ -1,6 +1,7 @@
 import {useEffect, useRef, type ComponentProps, type ReactNode} from 'react'
 import {Notification} from '../components/index'
 import {Header} from './Header'
+import './MainLayout.css'
 
 export function MainLayout({
     locationKey,

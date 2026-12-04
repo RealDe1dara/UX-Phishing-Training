@@ -1,5 +1,6 @@
 import {useEffect, useRef, type ReactNode} from 'react'
 import {Button} from './Button'
+import './Modal.css'
 
 // Native modal dialogs provide focus containment and make the background inert.
 export function Modal({

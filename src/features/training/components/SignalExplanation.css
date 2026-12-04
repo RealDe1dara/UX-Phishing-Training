@@ -1,0 +1,12 @@
+.explanation-card ul,
+.feedback-card ul {
+    display: grid;
+    gap: 8px;
+    padding-left: 20px;
+    list-style: disc;
+    color: var(--sds-color-muted);
+}
+.explanation-card li::marker,
+.feedback-card li::marker {
+    color: var(--sds-color-brand-800);
+}

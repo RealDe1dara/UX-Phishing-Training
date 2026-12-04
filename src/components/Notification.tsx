@@ -1,4 +1,5 @@
 import type {HTMLAttributes} from 'react'
+import './Notification.css'
 
 export function Notification({
     tone = 'positive',

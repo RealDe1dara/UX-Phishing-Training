@@ -41,6 +41,8 @@ Application, layout and page code import training through `features/training/ind
 
 `App.tsx` only assembles the layout. `useAppController` connects training state and navigation to typed screen/dialog props; `AppScreens` and `AppOverlays` render them. Learning analysis, question and feedback are separate components.
 
+Styles are co-located with their owners (`Button.tsx` + `Button.css`, `Header.tsx` + `Header.css`). Shared training layouts, lists and feedback styles live in `features/training/styles/`. Only design tokens, document defaults and accessibility rules remain in `app/styles/`; component imports load their own CSS, including their responsive rules.
+
 No routing library, API client or additional UI framework is needed. Add shared hooks/types/utils or feature API folders when there is code that belongs there.
 
 ## Content and behavior
@@ -53,7 +55,7 @@ No routing library, API client or additional UI framework is needed. Add shared 
 
 Edit curriculum in `src/features/training/data/lessons/lesson01-basics.ts` through `lesson08-advanced.ts`. Each `LessonCase` has a stable ID plus separate `example` and `question` situations with unique IDs, title, type, sender, paragraphs, correct answer, signals and explanation. Optional emphasis phrases must occur in the body. Preserve IDs when moving content: saved histories use them. Counts derive from the content arrays.
 
-All messages are illustrative and links are inert text. Fictional domains use `.example`. The layout supports desktop, tablet and mobile; Inter has system font fallbacks. Clearing the localStorage key resets progress. Review educational content and browser presentation before treating this as a finished course.
+All messages are illustrative and links are inert text. Fictional domains use `.example`. The layout supports desktop, tablet and mobile; Roboto and Roboto Flex use system font fallbacks. Clearing the localStorage key resets progress. Review educational content and browser presentation before treating this as a finished course.
 
 ## Design and submission
 

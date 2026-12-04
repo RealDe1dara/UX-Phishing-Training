@@ -1,0 +1,19 @@
+.answer-card {
+    padding: 20px 24px;
+    font-size: var(--sds-font-body);
+    line-height: 1.5;
+    display: grid;
+    gap: 12px;
+}
+.answer-card > .sds-heading {
+    font-size: var(--sds-font-body);
+    line-height: 24px;
+}
+.answer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+.answer-unsure {
+    grid-column: 1/-1;
+}

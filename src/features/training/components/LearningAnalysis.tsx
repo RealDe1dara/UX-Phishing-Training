@@ -1,6 +1,7 @@
 import {Button, Card} from '../../../components/index'
 import type {Situation} from '../types/training'
 import {SignalExplanation} from './SignalExplanation'
+import './LearningAnalysis.css'
 
 export function LearningAnalysis({
     situation,

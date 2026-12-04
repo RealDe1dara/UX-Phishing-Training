@@ -1,4 +1,5 @@
 import type {ButtonHTMLAttributes} from 'react'
+import './Button.css'
 
 export function Button({
     variant = 'primary',

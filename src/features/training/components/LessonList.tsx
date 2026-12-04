@@ -3,6 +3,8 @@ import {Button, Heading, ListMarker, Progress, StatusPill} from '../../../compon
 import {lessons} from '../data/lessons/index.ts'
 import {getLessonProgress} from '../domain/lessonProgress'
 import type {LessonSession} from '../types/training'
+import '../styles/trainingList.css'
+import './LessonList.css'
 
 export function LessonList({
     completed,

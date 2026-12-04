@@ -1,5 +1,6 @@
 import {Card, Heading} from '../../../components/index'
 import type {Situation} from '../types/training.ts'
+import './MessageCard.css'
 
 // Render every matching phrase, including repeated phrases, without dropping text.
 function highlight(text: string, terms: string[] = []) {

@@ -2,6 +2,8 @@ import {Button, Card, Heading, Notification} from '../../../components/index'
 import type {Answer, Situation} from '../types/training'
 import {MessageCard} from './MessageCard'
 import {SignalExplanation} from './SignalExplanation'
+import '../styles/trainingLayout.css'
+import '../styles/feedback.css'
 
 const answerLabel = (answer?: Answer) =>
     answer === 'yes'

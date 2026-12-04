@@ -1,0 +1,22 @@
+.help-modal {
+    gap: 12px;
+}
+.help-modal > .sds-heading--3 {
+    margin-top: 4px;
+    padding-right: 0;
+    font-family: var(--sds-font-family);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 24px;
+}
+.help-modal p,
+.help-modal ul {
+    margin: 0;
+    font-size: var(--sds-font-body);
+    line-height: 1.5;
+    color: var(--sds-color-muted);
+}
+.help-modal ul {
+    padding-left: 24px;
+    list-style: disc;
+}
