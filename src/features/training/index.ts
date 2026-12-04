@@ -14,3 +14,6 @@ export {useTraining} from './hooks/useTraining'
 
 export {DemoControls} from './components/DemoControls'
 export type {DemoScenario} from './types/demo'
+
+export {StatisticsModal} from './components/StatisticsModal'
+export {visitLessonCase} from './domain/lessonProgress'

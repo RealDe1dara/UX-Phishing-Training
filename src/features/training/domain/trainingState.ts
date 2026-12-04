@@ -83,12 +83,19 @@ export function updateTraining(
             )
                 return state
             return {...state, testAnswers: {...state.testAnswers, [action.id]: action.answer}}
-        case 'submitTest':
-            if (!isTestUnlocked(state, lessons)) return state
+        case 'submitTest': {
+            const result = evaluateTest(situations, state.testAnswers)
+            if (!isTestUnlocked(state, lessons) || !result.complete) return state
             return {
                 ...state,
-                testPassed: state.testPassed || evaluateTest(situations, state.testAnswers).passed,
+                testPassed: state.testPassed || result.passed,
+                lastTestResult: {
+                    answers: Object.fromEntries(
+                        situations.map(({id}) => [id, state.testAnswers[id]]),
+                    ),
+                },
             }
+        }
         case 'restartTest':
             // A new attempt clears answers, not a previously earned completion achievement.
             return {...state, testAnswers: {}}

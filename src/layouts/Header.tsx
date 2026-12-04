@@ -7,12 +7,14 @@ export function Header({
     onHome,
     onTest,
     onHelp,
+    onStatistics,
     tools,
 }: {
     active: 'learning' | 'test'
     onHome: () => void
     onTest: () => void
     onHelp: () => void
+    onStatistics: () => void
     tools?: ReactNode
 }) {
     return (
@@ -38,7 +40,16 @@ export function Header({
             <div className="header-actions">
                 {tools}
                 <Button
-                    className="help-button"
+                    className="header-icon-button"
+                    variant="subtle"
+                    aria-label="Otvoriť štatistiky"
+                    title="Štatistiky"
+                    onClick={onStatistics}
+                >
+                    <Icon name="chart" />
+                </Button>
+                <Button
+                    className="header-icon-button"
                     variant="subtle"
                     aria-label="Otvoriť pomoc"
                     onClick={onHelp}

@@ -1,0 +1,89 @@
+import {Button, Heading, Icon, Notification} from '../../../components/index'
+import type {TrainingStatistics} from '../domain/statistics'
+import './ExamStatistics.css'
+
+export function ExamStatistics({
+    statistics,
+    onOpenLesson,
+}: {
+    statistics: TrainingStatistics
+    onOpenLesson: (id: number) => void
+}) {
+    const result = statistics.lastTest
+    return (
+        <section className="statistics-section" aria-label="Štatistiky záverečného testu">
+            {!result ? (
+                <Notification tone="neutral">
+                    <Heading level={3}>Zatiaľ bez podrobného výsledku</Heading>
+                    <p>
+                        {statistics.testPassed
+                            ? 'Test už máte úspešne splnený. Podrobný prehľad sa uloží po ďalšom odovzdaní.'
+                            : 'Hodnotenie sa zobrazí až po odovzdaní všetkých odpovedí.'}
+                    </p>
+                    <span>
+                        Aktuálne zodpovedané: {statistics.examAnswered} z {statistics.examTotal}.
+                    </span>
+                </Notification>
+            ) : (
+                <>
+                    <div className="exam-result">
+                        <dl className="exam-result__metrics">
+                            <div>
+                                <dt>Správne odpovede</dt>
+                                <dd>
+                                    {result.score}
+                                    <span> z {result.total}</span>
+                                </dd>
+                            </div>
+                            <div>
+                                <dt>Úspešnosť</dt>
+                                <dd>
+                                    <div className="exam-result__percentage">
+                                        <span>
+                                            {result.percent}
+                                            <span>%</span>
+                                        </span>
+                                        <span
+                                            className={`exam-result__status exam-result__status--${result.passed ? 'success' : 'failure'}`}
+                                        >
+                                            <Icon name={result.passed ? 'check' : 'cross'} />
+                                            {result.passed ? 'Splnený' : 'Nesplnený'}
+                                        </span>
+                                    </div>
+                                </dd>
+                            </div>
+                        </dl>
+                    </div>
+                    {statistics.currentDiffers && (
+                        <p className="statistics-note">
+                            Prebieha nový pokus. Tento prehľad patrí poslednému odovzdanému testu.
+                        </p>
+                    )}
+                    <Heading level={3}>Odpovede</Heading>
+                    <ul className="exam-questions">
+                        {result.questions.map((question) => (
+                            <li key={question.id} className="exam-question">
+                                <span className="exam-question__title">{question.title}</span>
+                                <span
+                                    className={`exam-question__status ${question.correct ? '' : 'exam-question__status--incorrect'}`}
+                                >
+                                    <Icon name={question.correct ? 'check' : 'cross'} />
+                                    {question.correct ? 'Správne' : 'Nesprávne'}
+                                </span>
+                                {!question.correct && (
+                                    <Button
+                                        variant="subtle"
+                                        onClick={() => onOpenLesson(question.lessonId)}
+                                        aria-label={`Otvoriť lekciu ${question.lessonId}: ${question.lessonName}`}
+                                    >
+                                        Otvoriť lekciu
+                                    </Button>
+                                )}
+                            </li>
+                        ))}
+                    </ul>
+                </>
+            )}
+        </section>
+    )
+}

@@ -1,4 +1,5 @@
 import type {
+    Answers,
     Lesson,
     LessonCaseProgress,
     LessonSession,
@@ -6,6 +7,7 @@ import type {
     TrainingState,
 } from '../types/training.ts'
 import {isAnswer} from './answer.ts'
+import {evaluateTest} from './scoring.ts'
 import {createInitialState} from './trainingState.ts'
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
@@ -74,6 +76,16 @@ export function restoreState(
                     restored.history = history
                 }
                 clean.sessions[lesson.id] = restored
+            }
+        }
+        if (isRecord(value.lastTestResult) && isRecord(value.lastTestResult.answers)) {
+            const answers: Answers = {}
+            for (const situation of situations) {
+                const answer = value.lastTestResult.answers[situation.id]
+                if (isAnswer(answer)) answers[situation.id] = answer
+            }
+            if (situations.length && evaluateTest(situations, answers).complete) {
+                clean.lastTestResult = {answers}
             }
         }
         clean.testPassed = value.testPassed === true || value.testCompleted === true

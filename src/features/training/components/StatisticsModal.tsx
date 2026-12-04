@@ -1,0 +1,69 @@
+import {useState} from 'react'
+import {Button, Heading, Icon, Modal, Notification} from '../../../components/index'
+import {lessons} from '../data/lessons/index.ts'
+import {testSituations} from '../data/testSituations'
+import {getTrainingStatistics} from '../domain/statistics'
+import type {TrainingState} from '../types/training'
+import {ExamStatistics} from './ExamStatistics'
+import {LessonStatistics} from './LessonStatistics'
+import './StatisticsModal.css'
+
+export function StatisticsModal({
+    state,
+    initialTab,
+    demo = false,
+    onClose,
+    onOpenLesson,
+}: {
+    state: TrainingState
+    initialTab: 'learning' | 'test'
+    demo?: boolean
+    onClose: () => void
+    onOpenLesson: (id: number) => void
+}) {
+    const [tab, setTab] = useState(initialTab)
+    const statistics = getTrainingStatistics(state, lessons, testSituations)
+    return (
+        <Modal label="Štatistiky" onClose={onClose} className="statistics-modal">
+            <Heading level={2}>Štatistiky</Heading>
+            {demo && (
+                <Notification tone="neutral" className="statistics-demo-notice" role="note">
+                    <Icon name="info" />
+                    <span>
+                        Zobrazené sú dočasné demo údaje. Váš uložený postup zostáva zachovaný.
+                    </span>
+                </Notification>
+            )}
+            <div className="statistics-switch" role="group" aria-label="Zobrazené štatistiky">
+                <Button
+                    variant="subtle"
+                    aria-pressed={tab === 'learning'}
+                    onClick={() => setTab('learning')}
+                >
+                    Lekcie
+                </Button>
+                <Button
+                    variant="subtle"
+                    aria-pressed={tab === 'test'}
+                    onClick={() => setTab('test')}
+                >
+                    Záverečný test
+                </Button>
+            </div>
+            <div
+                key={tab}
+                className="statistics-scroll"
+                role="region"
+                aria-label="Prehľad štatistík"
+                aria-live="polite"
+                tabIndex={0}
+            >
+                {tab === 'learning' ? (
+                    <LessonStatistics statistics={statistics} onOpenLesson={onOpenLesson} />
+                ) : (
+                    <ExamStatistics statistics={statistics} onOpenLesson={onOpenLesson} />
+                )}
+            </div>
+        </Modal>
+    )
+}

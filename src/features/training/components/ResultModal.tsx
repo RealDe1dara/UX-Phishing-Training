@@ -12,6 +12,7 @@ export function ResultModal({
     onHome,
     onRestart,
     onPrimary,
+    onStatistics,
 }: {
     kind: 'success' | 'failure' | 'incomplete'
     answered: number
@@ -23,6 +24,7 @@ export function ResultModal({
     onHome: () => void
     onRestart: () => void
     onPrimary: () => void
+    onStatistics?: () => void
 }) {
     const percent = Math.round((score / total) * 100)
     if (kind === 'incomplete') {
@@ -50,9 +52,7 @@ export function ResultModal({
     const success = kind === 'success'
     return (
         <Modal label={success ? 'Výsledok testu' : 'Test ste nesplnili'} onClose={onClose}>
-            <Heading level={2} className={success ? 'result-success' : 'result-failure'}>
-                {success ? 'Výsledok testu' : 'Test ste nesplnili'}
-            </Heading>
+            <Heading level={2}>{success ? 'Výsledok testu' : 'Test ste nesplnili'}</Heading>
             <dl className="score-list">
                 <div>
                     <dt>Správne odpovede:</dt>
@@ -90,6 +90,11 @@ export function ResultModal({
             <Button onClick={perfect ? onHome : onPrimary}>
                 {perfect ? 'Domov' : 'Pozrieť si chyby'}
             </Button>
+            {onStatistics && (
+                <Button variant="subtle" className="statistics-link" onClick={onStatistics}>
+                    Podrobné štatistiky
+                </Button>
+            )}
         </Modal>
     )
 }

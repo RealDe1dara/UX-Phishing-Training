@@ -6,6 +6,7 @@ import {
     lessons,
     testSituations,
     useTraining,
+    visitLessonCase,
 } from '../../features/training/index'
 import type {AppOverlay, AppScreen} from '../types/appView'
 import {useAppNavigation} from './useAppNavigation'
@@ -15,11 +16,20 @@ export function useAppController() {
     const {state, dispatch, storageUnavailable, demoScenario, startDemo, endDemo} = useTraining()
     const unlocked = isTestUnlocked(state, lessons)
     const result = evaluateTest(testSituations, state.testAnswers)
-    const {view, overlay, setOverlay, navigate, goHome, restartTest, startReview} =
-        useAppNavigation({
-            onRestartTest: () => dispatch({type: 'restartTest'}),
-            mistakeCount: result.mistakes.length,
-        })
+    const {
+        view,
+        overlay,
+        setOverlay,
+        navigate,
+        goHome,
+        restartTest,
+        startReview,
+        openStatistics,
+        closeStatistics,
+    } = useAppNavigation({
+        onRestartTest: () => dispatch({type: 'restartTest'}),
+        mistakeCount: result.mistakes.length,
+    })
     const lesson =
         view.page === 'learning' ? lessons.find((lesson) => lesson.id === view.id) : undefined
     const session = lesson ? (state.sessions[lesson.id] ?? createSession()) : undefined
@@ -100,7 +110,27 @@ export function useAppController() {
     }
 
     let dialog: AppOverlay = null
-    if (overlay === 'help') {
+    if (overlay === 'statistics') {
+        dialog = {
+            kind: 'statistics',
+            props: {
+                state,
+                initialTab: view.page === 'home' || view.page === 'learning' ? 'learning' : 'test',
+                demo: demoScenario !== null,
+                onClose: closeStatistics,
+                onOpenLesson: (id) => {
+                    const target = lessons.find((lesson) => lesson.id === id)
+                    if (!target) return
+                    dispatch({
+                        type: 'session',
+                        lessonId: id,
+                        session: visitLessonCase(target, state.sessions[id] ?? createSession(), 0),
+                    })
+                    navigate({page: 'learning', id})
+                },
+            },
+        }
+    } else if (overlay === 'help') {
         dialog = {kind: 'help', props: {onClose: closeOverlay}}
     } else if (overlay === 'incomplete' || overlay === 'result') {
         dialog = {
@@ -114,6 +144,7 @@ export function useAppController() {
                 required: result.required,
                 perfect: result.mistakes.length === 0,
                 onClose: closeOverlay,
+                onStatistics: openStatistics,
                 onHome: goHome,
                 onRestart: restartTest,
                 onPrimary: overlay === 'incomplete' ? openTest : startReview,
@@ -148,6 +179,7 @@ export function useAppController() {
             onHome: goHome,
             onTest: openTest,
             onHelp: () => setOverlay('help'),
+            onStatistics: openStatistics,
             locationKey:
                 JSON.stringify(view) +
                 (session?.step ?? '') +

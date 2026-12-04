@@ -12,6 +12,9 @@ export type Situation = {
     explanation: string
 }
 
+export type TestSituation = Situation & {lessonId: number}
+export type TestResultSnapshot = {answers: Answers}
+
 export type LessonCase = {id: number; example: Situation; question: Situation}
 export type Lesson = {id: number; name: string; situations: LessonCase[]}
 export type LearningStep = 'analysis' | 'question' | 'feedback'
@@ -33,4 +36,5 @@ export type TrainingState = {
     sessions: Record<number, LessonSession>
     testAnswers: Answers
     testPassed: boolean
+    lastTestResult?: TestResultSnapshot
 }

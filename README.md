@@ -51,6 +51,12 @@ Open **Testovanie** in the header to load a temporary demo: PP01 lesson completi
 
 For **PP02**, select **PP02 · Neúspešný test · 9/12**, press **Vyhodnotiť test**, then **Pozrieť si chyby**. Results and review use the normal application flow. **Ukončiť demo** returns to your real progress. Demo changes are not saved to localStorage; reloading also restores real progress. Shortcuts are available in production previews for teacher presentations.
 
+## Statistics
+
+The chart button next to Help opens **Štatistiky**, with lesson completion/practice answers and the last submitted exam with right/wrong status for each question. Each exam situation has one explicit `lessonId`; wrong-answer links reopen the related theory without clearing lesson completion. Practice correctness reflects the last answer to each unit, rather than a pass/fail grade.
+
+Exam scores stay hidden until a complete submission. The last submitted answer snapshot is retained across new attempts and reloads under the existing storage key; partial attempts never replace it. Older saved achievements are preserved, with detailed statistics available after the next submission. **Podrobné štatistiky** in the result dialog opens exam details and returns to the result when closed. Demo statistics remain temporary.
+
 ## Content and behavior
 
 - Eight lessons each contain six units: **48 worked examples and 48 independent practice questions**. Each pair covers the same topic using different messages, with its own answers, signals and explanations.

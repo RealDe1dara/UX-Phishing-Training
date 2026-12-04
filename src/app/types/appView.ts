@@ -1,5 +1,5 @@
 import type {ComponentProps} from 'react'
-import type {HelpModal, ResultModal} from '../../features/training/index'
+import type {HelpModal, ResultModal, StatisticsModal} from '../../features/training/index'
 import type {HomePage} from '../../pages/HomePage'
 import type {LearningPage} from '../../pages/LearningPage'
 import type {ReviewPage} from '../../pages/ReviewPage'
@@ -15,4 +15,5 @@ export type AppScreen =
 export type AppOverlay =
     | {kind: 'help'; props: ComponentProps<typeof HelpModal>}
     | {kind: 'result'; props: ComponentProps<typeof ResultModal>}
+    | {kind: 'statistics'; props: ComponentProps<typeof StatisticsModal>}
     | null
