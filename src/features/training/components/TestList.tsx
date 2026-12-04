@@ -1,5 +1,5 @@
 import type {ReactNode} from 'react'
-import {Button, Heading, Notification, StatusPill} from '../../../components/index'
+import {Button, Heading, ListMarker, Notification, StatusPill} from '../../../components/index'
 import {lessons} from '../data/lessons/index.ts'
 import {testSituations} from '../data/testSituations'
 import type {Answers} from '../types/training'
@@ -49,6 +49,10 @@ export function TestList({
             >
                 {testSituations.map((situation) => (
                     <article className="list-row" key={situation.id}>
+                        <ListMarker
+                            number={situation.id}
+                            complete={Boolean(answers[situation.id])}
+                        />
                         <Heading level={2}>Situácia {situation.id}</Heading>
                         <div className="row-actions">
                             {answers[situation.id] && <StatusPill>Zodpovedané</StatusPill>}

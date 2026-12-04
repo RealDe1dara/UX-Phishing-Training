@@ -1,5 +1,5 @@
 import completionCheck from '../../../assets/icons/completion-check.svg?no-inline'
-import {Button, Heading, Progress, StatusPill} from '../../../components/index'
+import {Button, Heading, ListMarker, Progress, StatusPill} from '../../../components/index'
 import {lessons} from '../data/lessons/index.ts'
 import {getLessonProgress} from '../domain/lessonProgress'
 import type {LessonSession} from '../types/training'
@@ -37,6 +37,7 @@ export function LessonList({
                     const count = getLessonProgress(lesson, session)
                     return (
                         <article className="list-row" key={lesson.id}>
+                            <ListMarker number={lesson.id} complete={done} />
                             <Heading level={2}>
                                 Lekcia {lesson.id}: {lesson.name}
                             </Heading>

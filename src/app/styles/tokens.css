@@ -1,4 +1,4 @@
-/* SDS-derived visual tokens: https://github.com/figma/sds */
+/* Original palette with typography and dimensions adapted from the v1 prototype. */
 :root {
     --sds-color-brand-100: #f5f5f5;
     --sds-color-brand-300: #d9d9d9;
@@ -8,6 +8,12 @@
     --sds-color-muted: #666666;
     --sds-color-border: #e0e0e0;
     --sds-color-border-strong: #8c8c8c;
+    --sds-color-primary-hover: #1e1e1e;
+    --sds-color-primary-container: #f5f5f5;
+    --sds-color-on-primary-container: #1e1e1e;
+    --sds-color-secondary-container: #e6e6e6;
+    --sds-color-surface-low: #ffffff;
+    --sds-color-surface-high: #f5f5f5;
     --sds-color-green-100: #ebffee;
     --sds-color-green-500: #14ae5c;
     --sds-color-green-800: #02542d;
@@ -21,17 +27,22 @@
     --sds-color-warning-border: #7a4d00;
     --sds-color-focus: #02542d;
     --sds-color-overlay: #00000080;
-    --sds-font-caption: 0.8125rem;
+    --sds-font-family: 'Roboto', system-ui, sans-serif;
+    --sds-font-display: 'Roboto Flex', 'Roboto', system-ui, sans-serif;
+    --sds-font-caption: 0.875rem;
     --sds-font-control: 0.875rem;
     --sds-font-body: 1rem;
-    --sds-font-section: 1.125rem;
-    --sds-font-title: 1.75rem;
+    --sds-font-section: 1.375rem;
+    --sds-font-title: 2.25rem;
     --sds-space-200: 8px;
     --sds-space-300: 12px;
     --sds-space-400: 16px;
     --sds-space-600: 24px;
     --sds-space-800: 32px;
     --sds-space-1000: 40px;
-    --sds-radius-200: 6px;
-    --sds-radius-400: 10px;
+    --sds-radius-200: 12px;
+    --sds-radius-400: 16px;
+    --sds-shadow-card: 0 1px 2px #0000001f, 0 1px 3px 1px #0000000f;
+    --sds-shadow-dialog: 0 4px 8px 3px #00000026, 0 1px 3px #0000004d;
+    --app-header-height: 72px;
 }

@@ -1,4 +1,4 @@
-import {Button} from '../components/index'
+import {Button, Icon} from '../components/index'
 
 export function Header({
     active,
@@ -37,7 +37,7 @@ export function Header({
                 aria-label="Otvoriť pomoc"
                 onClick={onHelp}
             >
-                ?
+                <Icon name="help" />
             </Button>
         </header>
     )
