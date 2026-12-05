@@ -1,76 +1,95 @@
 # Školenie phishingu
 
-Slovak phishing-training prototype built with React 19, TypeScript, Vite and plain CSS. Based on the tested Figma prototype, initially generated with Figma Make and refactored locally. The UI uses local SDS-aligned primitives and tokens.
+**3. odovzdávka – implementovaný prototyp a reflexia**
 
-## Development
+Autor: Bohdan Mykhailovskyi
 
-Node.js **22.18+** and npm are required. No backend, database or Figma account is needed.
+Interaktívne školenie v slovenčine, v ktorom sa používateľ učí rozpoznávať podvodné správy, precvičuje rozhodovanie na samostatných situáciách a následne absolvuje záverečný test. Finálny prototyp je vytvorený v Reacte a TypeScripte s použitím Vite a bežného CSS. Vychádza z otestovaného návrhu vo Figma Design; východisková implementácia vznikla vo Figma Make.
+
+## Inštalácia a spustenie
+
+Potrebný je **Node.js 22.18 alebo novší** a npm. V koreňovom priečinku repozitára spustite:
 
 ```sh
 npm ci
 npm run dev
-npm run check       # TypeScript and regression/architecture tests
-npm run build       # TypeScript and production bundle
-npm run preview     # Preview the production build
 ```
 
-Vite polls for changes so edits on the Windows drive are detected under WSL. Formatting is controlled by your editor’s user settings: four spaces, no spaces inside import braces, single quotes and no semicolons. TypeScript Organize Imports sorts imports. VS Code is configured to use the workspace TypeScript version. After a large file migration, run **TypeScript: Restart TS Server** if diagnostics still mention deleted paths.
+Aplikáciu otvorte na lokálnej adrese vypísanej v termináli. Backend, databáza ani premenné prostredia nie sú potrebné; priebeh sa ukladá v prehliadači.
 
-## Structure and dependencies
+Kontrola projektu a vytvorenie produkčnej verzie:
 
-```text
-src/
-  app/                 Small entry, screen/dialog composition, controller, global styles
-  assets/icons/        Bundled SVG assets
-  components/          Generic UI primitives and native accessible Modal
-  features/training/
-    components/        Lesson, test, review, feedback and help UI
-    data/              Eight numbered lesson files and final-test content
-    domain/            Pure progress, scoring, state and storage-validation rules
-    hooks/             Training state and learning navigation
-    services/          Training persistence configuration
-    types/             Training domain types
-    index.ts           Explicit public feature API
-  layouts/             Main shell, header and screen-change focus management
-  pages/               Thin wrappers composing public feature components
-  services/            Domain-agnostic browser storage access
-tests/                Node regression and architecture tests
+```sh
+npm run check
+npm run build
+npm run preview
 ```
 
-Application, layout and page code import training through `features/training/index.ts`. Feature internals use direct relative imports; cross-feature access must use the destination feature's public barrel. Generic components/services do not depend on features. Architecture tests resolve relative and configured alias imports, enforce boundaries and reject circular source dependencies, including type imports. Domain tests import internals directly to keep the Node runner independent of JSX and assets.
+## Videoprezentácia
 
-`App.tsx` only assembles the layout. `useAppController` connects training state and navigation to typed screen/dialog props; `AppScreens` and `AppOverlays` render them. Learning analysis, question and feedback are separate components.
+[Finálny prototyp – videoprezentácia na YouTube](https://youtu.be/SPnHAEvXTHs)
 
-Styles are co-located with their owners (`Button.tsx` + `Button.css`, `Header.tsx` + `Header.css`). Shared training layouts, lists and feedback styles live in `features/training/styles/`. Only design tokens, document defaults and accessibility rules remain in `app/styles/`; component imports load their own CSS, including their responsive rules.
+## Implementované scenáre
 
-No routing library, API client or additional UI framework is needed. Add shared hooks/types/utils or feature API folders when there is code that belongs there.
+- **PP01 – učenie a rozpoznávanie phishingu:** používateľ otvorí lekciu, analyzuje vzorovú správu, zobrazí si signály, rozhodne o inej správe a dostane vysvetlenie odpovede.
+- **PP02 – neúspešný záverečný test a kontrola chýb:** po odovzdaní testu používateľ vidí výsledok, prejde nesprávne odpovede s vysvetlením a môže si zopakovať súvisiace učivo alebo začať nový pokus.
 
-## Presentation shortcuts
+Test sa odomkne po dokončení všetkých ôsmich lekcií. Obsahuje 12 situácií a na úspešné splnenie treba aspoň 10 správnych odpovedí. Pri neúplnom odovzdaní sa zobrazí upozornenie bez skóre.
 
-Open **Testovanie** in the header to load a temporary demo: PP01 lesson completion, a locked or unlocked test, an incomplete test (11/12 answered), PP02 failure (9/12 correct), success (10/12) or a perfect score (12/12).
+## Najdôležitejšie zmeny oproti digitálnemu prototypu
 
-For **PP02**, select **PP02 · Neúspešný test · 9/12**, press **Vyhodnotiť test**, then **Pozrieť si chyby**. Results and review use the normal application flow. **Ukončiť demo** returns to your real progress. Demo changes are not saved to localStorage; reloading also restores real progress. Shortcuts are available in production previews for teacher presentations.
+| Oblasť                   | Zmena vo finálnom prototype                                                                                                                                                                              |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Učebný obsah             | Každá z ôsmich lekcií obsahuje šesť jednotiek. Vzorová správa a cvičná otázka majú odlišný obsah a vlastné vysvetlenie.                                                                                  |
+| Stav a výsledky          | Priebeh, odomknutie testu, skóre a kontrola chýb sa odvodzujú od skutočných odpovedí používateľa. Priebeh zostáva uložený po obnovení stránky.                                                           |
+| Štatistiky               | Pribudol prehľad lekcií a posledného odovzdaného testu s odkazmi na súvisiace učivo.                                                                                                                     |
+| Vzhľad a rozloženie      | Rozhranie má upravenú typografiu, rozostupy a responzívne rozloženie. Vizuálnym východiskom je [Figma Simple Design System](https://github.com/figma/sds), adaptovaný do lokálnych komponentov a štýlov. |
+| Používateľské nastavenia | Pribudlo prepínanie svetlého a tmavého režimu a vymazanie uloženého postupu s potvrdením.                                                                                                                |
 
-## Statistics
+## Reflexia výsledku
 
-The chart button next to Help opens **Štatistiky**, with lesson completion/practice answers and the last submitted exam with right/wrong status for each question. Each exam situation has one explicit `lessonId`; wrong-answer links reopen the related theory without clearing lesson completion. Practice correctness reflects the last answer to each unit, rather than a pass/fail grade.
+### Pôvodné rozhodnutie, ktoré sa ukázalo ako nesprávne
 
-Exam scores stay hidden until a complete submission. The last submitted answer snapshot is retained across new attempts and reloads under the existing storage key; partial attempts never replace it. Older saved achievements are preserved, with detailed statistics available after the next submission. **Podrobné štatistiky** in the result dialog opens exam details and returns to the result when closed. Demo statistics remain temporary.
+Pôvodne sa pri neúplnom odovzdaní testu zobrazovalo aj skóre a informácia o nesplnení, čím som zamieňal nedokončený test s neúspešným výsledkom. Používateľ tak mohol nadobudnúť dojem, že už nemá význam pokračovať. Preto teraz neúplné odovzdanie zobrazí iba upozornenie a tlačidlo „Pokračovať v teste“; hodnotenie sa sprístupní až po zodpovedaní všetkých situácií.
 
-## Content and behavior
+### Nevyriešený problém
 
-- Eight lessons each contain six units: **48 worked examples and 48 independent practice questions**. Each pair covers the same topic using different messages, with its own answers, signals and explanations.
-- Reveal example signals once, answer a question without hints, receive feedback, navigate back, resume or restart. Completion requires answering all six units and continuing from the last feedback screen.
-- Finishing all lessons unlocks twelve separate final-test situations. Answers can be changed. Incomplete submission shows a notice without a score; passing requires **10/12**. `Neviem` is incorrect. Review includes actual mistakes; perfect scores avoid an empty review.
-- Progress is browser-local under `phishing-training-state`. Restarting a test clears answers while retaining an earned achievement. Restarting a lesson locks the test until that lesson is completed again. Existing completion badges are retained; obsolete practice answers are cleared by question ID.
-- Help closes only through X. Result dialogs support Escape. Native dialogs contain focus, make background controls inert and restore focus on close. Screen changes focus the heading.
+Pri opakovaní rovnakého testu môže používateľ dosiahnuť lepšie skóre zapamätaním správ namiesto pochopenia podvodných znakov. Samotný výsledok preto nepotvrdzuje, že dokáže rozpoznať phishing aj v nových situáciách.
 
-Edit curriculum in `src/features/training/data/lessons/lesson01-basics.ts` through `lesson08-advanced.ts`. Each `LessonCase` has a stable ID plus separate `example` and `question` situations with unique IDs, title, type, sender, paragraphs, correct answer, signals and explanation. Optional emphasis phrases must occur in the body. Preserve IDs when moving content: saved histories use them. Counts derive from the content arrays.
+### Ďalšia iterácia
 
-All messages are illustrative and links are inert text. Fictional domains use `.example`. The layout supports desktop, tablet and mobile; Roboto and Roboto Flex use system font fallbacks. Clearing the localStorage key resets progress. Review educational content and browser presentation before treating this as a finished course.
+Overil by som rozhodovanie používateľov na správach, ktoré sa v lekciách nevyskytujú, a zisťoval aj dôvody ich odpovedí. Podľa výsledkov by som upravil vysvetlenia, náročnosť príkladov a zvážil rozšírenie alebo náhodný výber testových otázok.
 
-## Design and submission
+## Deklarácia použitia generatívnej AI
 
-Design foundation: [Figma Simple Design System](https://github.com/figma/sds). The completion icon is the original local Figma-exported SVG. Remote Figma/FigJam files are not changed by this application.
+- **Použitie AI:** áno.
+- **Nástroje:** Figma Make a ChatGPT/Codex.
+- **Účely:** vytvorenie východiskového React prototypu z dodaných obrazoviek, návrhy úprav vzhľadu, pomoc s implementáciou a refaktoringom, tvorba ilustračných správ, automatizovaných kontrol a projektovej dokumentácie.
+- **Upravený alebo odmietnutý návrh:** výraznejšiu farebnú úpravu navrhnutú AI som neponechal, pretože pôsobila príliš výrazne a nezodpovedala požadovanému jednoduchému vzhľadu. Vrátil som sa k neutrálnej farebnej schéme pôvodného návrhu.
 
-For submission, supply your actual video URL (up to three minutes), reflection on an incorrect original decision, unresolved issue, next iteration and AI declaration. Figma Make generated the initial app; Codex assisted with restructuring, illustrative content, behavior fixes and verification. Extend the declaration to reflect your actual work.
+## Nepovinné podklady
+
+### Podrobný prehľad zmien oproti digitálnemu prototypu
+
+Porovnanie s digitálnym prototypom z 2. odovzdávky. Zdroje rozhodnutí vychádzajú z požiadaviek autora počas implementácie; manuálne kontroly uvedené v tabuľke vykonal autor.
+
+| Problém alebo zistenie                    | Vykonaná zmena                                                                     | Zdroj rozhodnutia                                       | Stav overenia                                                                        |
+| ----------------------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| Obmedzený rozsah ukážok                   | Osem lekcií po šiestich jednotkách; samostatné vzorové a cvičné správy.            | Požiadavka autora na viac príkladov a nezávislé otázky. | [Testy obsahu a priechodu lekciami](tests/training.test.ts).                         |
+| Postup bol viazaný na simulované stavy    | Ukladanie odpovedí, lekcií a výsledkov v prehliadači; pokračovanie po obnovení.    | Prevod návrhu na funkčnú aplikáciu.                     | [Testy ukladania a obnovy](tests/trainingStorage.test.ts).                           |
+| Chýbal spoločný prehľad a návrat k učivu  | Štatistiky lekcií a odovzdaného testu; „Zopakovať“ otvára súvisiacu lekciu.        | Požiadavka autora na štatistiky a odkazy podľa tém.     | [Testy výpočtov a mapovania lekcií](tests/statistics.test.ts).                       |
+| Rozloženie bolo navrhnuté pre pevné rámce | Upravená typografia, rozostupy a responzívne rozloženie; kompaktnejšie štatistiky. | Vizuálne pripomienky autora počas implementácie.        | Responzívnosť manuálne potvrdená autorom.                                            |
+| Jeden farebný režim                       | Svetlá a tmavá téma s uložením voľby.                                              | Požiadavka autora na prepínač v hlavičke.               | [Testy predvoľby a ukladania témy](tests/theme.test.ts).                             |
+| Chýbal úplný reset                        | Vymazanie postupu a výsledkov s potvrdením; téma zostáva uložená.                  | Požiadavka autora na správu uloženého postupu.          | [Test resetu stavu](tests/training.test.ts); potvrdenie v dialógu.                   |
+| Zdĺhavá príprava prezentácie PP02         | Dočasné demo stavy bez prepísania skutočného postupu.                              | Požiadavka autora na rýchle predvedenie scenárov.       | [Testy scenárov a izolácie dema](tests/demo.test.ts).                                |
+| Potreba udržiavateľnej implementácie      | Oddelené dáta, logika a komponenty; štýly v bežnom CSS.                            | Refaktoring a zjednodušenie projektu.                   | [Testy architektúry](tests/architecture.test.ts), TypeScript a produkčné zostavenie. |
+
+Pravidlá neúplného odovzdania bez skóre, kontroly skutočných chýb a pomoci boli zachované z digitálneho prototypu. Ich logiku pokrývajú automatizované testy; ovládanie klávesnicou manuálne potvrdil autor. Účinok rozšíreného obsahu na učenie zostáva predmetom ďalšieho overenia.
+
+### Druhé používateľské testovanie a porovnanie s prvým kolom
+
+Implementovaný prototyp otestovali dvaja účastníci. Podľa ich spätnej väzby boli problémy zistené v prvom kole odstránené a počas druhého kola sa neobjavili nové problémy. Výsledok sa vzťahuje na priebeh tohto testovania s dvoma účastníkmi.
+
+### Projektová dokumentácia
+
+[Dokumentácia projektu](docs/README.md) obsahuje vývojové príkazy, architektúru, používateľskú príručku a pravidlá úpravy obsahu.
