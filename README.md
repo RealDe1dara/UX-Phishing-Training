@@ -1,6 +1,6 @@
 # Školenie phishingu
 
-Slovak phishing-training prototype built with React 19, TypeScript, Vite and Tailwind CSS v4. Based on the tested Figma prototype, initially generated with Figma Make and refactored locally. The UI uses local SDS-aligned primitives and tokens.
+Slovak phishing-training prototype built with React 19, TypeScript, Vite and plain CSS. Based on the tested Figma prototype, initially generated with Figma Make and refactored locally. The UI uses local SDS-aligned primitives and tokens.
 
 ## Development
 
