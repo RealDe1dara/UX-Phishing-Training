@@ -1,11 +1,50 @@
+# Dependencies
 node_modules/
+
+# Build output and caches
 dist/
-coverage/
+build/
 .vite/
+.cache/
 *.tsbuildinfo
-*.log
+.eslintcache
+.stylelintcache
+.prettiercache
+
+# Test output
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
+.playwright-cli/
+
+# Local environment and credentials
 .env
 .env.*
 !.env.example
+!.env.*.example
+credentials.csv
+
+# Editor settings and temporary files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.tmp
+tmp/
+temp/
+
+# Logs
+*.log
+
+# Local archives
+*.zip
+*.tar.gz
+
+# Operating system files
 .DS_Store
-.playwright-cli/
+._*
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
