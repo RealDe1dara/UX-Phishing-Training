@@ -21,6 +21,7 @@ export type TrainingAction =
     | {type: 'answerTest'; id: number; answer: Answer}
     | {type: 'submitTest'}
     | {type: 'restartTest'}
+    | {type: 'resetProgress'}
 
 export function updateTraining(
     state: TrainingState,
@@ -29,6 +30,8 @@ export function updateTraining(
     situations: Situation[],
 ): TrainingState {
     switch (action.type) {
+        case 'resetProgress':
+            return createInitialState()
         case 'openLesson':
             if (!lessons.some((l) => l.id === action.lessonId)) return state
             return {

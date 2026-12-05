@@ -49,5 +49,9 @@ export function useTraining() {
         demoScenario: demo?.scenario ?? null,
         startDemo,
         endDemo,
+        resetProgress: () => {
+            savedDispatch({type: 'resetProgress'})
+            setDemo(null)
+        },
     }
 }

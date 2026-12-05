@@ -13,7 +13,8 @@ import {useAppNavigation} from './useAppNavigation'
 
 // Connect persistent training state to navigation; rendering stays in app components.
 export function useAppController() {
-    const {state, dispatch, storageUnavailable, demoScenario, startDemo, endDemo} = useTraining()
+    const {state, dispatch, storageUnavailable, demoScenario, startDemo, endDemo, resetProgress} =
+        useTraining()
     const unlocked = isTestUnlocked(state, lessons)
     const result = evaluateTest(testSituations, state.testAnswers)
     const {
@@ -118,6 +119,10 @@ export function useAppController() {
                 initialTab: view.page === 'home' || view.page === 'learning' ? 'learning' : 'test',
                 demo: demoScenario !== null,
                 onClose: closeStatistics,
+                onResetProgress: () => {
+                    resetProgress()
+                    goHome()
+                },
                 onOpenLesson: (id) => {
                     const target = lessons.find((lesson) => lesson.id === id)
                     if (!target) return

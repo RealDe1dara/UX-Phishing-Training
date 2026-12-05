@@ -15,15 +15,37 @@ export function StatisticsModal({
     demo = false,
     onClose,
     onOpenLesson,
+    onResetProgress,
 }: {
     state: TrainingState
     initialTab: 'learning' | 'test'
     demo?: boolean
     onClose: () => void
     onOpenLesson: (id: number) => void
+    onResetProgress: () => void
 }) {
     const [tab, setTab] = useState(initialTab)
+    const [confirmReset, setConfirmReset] = useState(false)
     const statistics = getTrainingStatistics(state, lessons, testSituations)
+    if (confirmReset) {
+        return (
+            <Modal label="Vymazať uložený postup?" onClose={() => setConfirmReset(false)}>
+                <Heading level={2}>Vymazať uložený postup?</Heading>
+                <p>
+                    Vymažú sa všetky dokončené lekcie, cvičné odpovede aj výsledky testov uložené v
+                    tomto prehliadači. Túto akciu nemožno vrátiť späť.
+                </p>
+                <div className="statistics-reset-actions">
+                    <Button variant="subtle" autoFocus onClick={() => setConfirmReset(false)}>
+                        Zrušiť
+                    </Button>
+                    <Button className="statistics-reset-confirm" onClick={onResetProgress}>
+                        Vymazať postup
+                    </Button>
+                </div>
+            </Modal>
+        )
+    }
     return (
         <Modal label="Štatistiky" onClose={onClose} className="statistics-modal">
             <Heading level={2}>Štatistiky</Heading>
@@ -65,6 +87,17 @@ export function StatisticsModal({
                     <ExamStatistics statistics={statistics} onOpenLesson={onOpenLesson} />
                 )}
             </div>
+            {!demo && (
+                <footer className="statistics-footer">
+                    <Button
+                        variant="subtle"
+                        className="statistics-reset-button"
+                        onClick={() => setConfirmReset(true)}
+                    >
+                        Vymazať uložený postup
+                    </Button>
+                </footer>
+            )}
         </Modal>
     )
 }

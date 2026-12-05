@@ -429,3 +429,21 @@ test('answers to old learning messages are cleared while test answers and achiev
         assert.equal(restored.testPassed, true)
     }
 })
+
+test('clearing progress removes learning history, exam answers and earned results, and stays cleared after reload', () => {
+    let state = reduce(
+        {...unlocked(), sessions: {1: createSession()}},
+        {type: 'answerTest', id: 1, answer: 'yes'},
+    )
+    state = reduce({...state, testAnswers: answersWithScore(12)}, {type: 'submitTest'})
+    assert.equal(state.testPassed, true)
+    assert.ok(state.lastTestResult)
+    const cleared = reduce(state, {type: 'resetProgress'})
+    assert.deepEqual(cleared, createInitialState())
+    assert.equal(isTestUnlocked(cleared, lessons), false)
+    assert.deepEqual(
+        restoreState(JSON.stringify(cleared), lessons, testSituations),
+        createInitialState(),
+    )
+    assert.deepEqual(reduce(cleared, {type: 'resetProgress'}), createInitialState())
+})
