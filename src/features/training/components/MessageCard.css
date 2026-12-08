@@ -34,3 +34,9 @@
         min-height: 0;
     }
 }
+
+@media (max-width: 560px) {
+    .message-card {
+        padding: 14px 16px;
+    }
+}

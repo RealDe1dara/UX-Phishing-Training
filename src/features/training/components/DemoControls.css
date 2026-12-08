@@ -78,7 +78,7 @@
 @media (max-width: 560px) {
     .demo-controls__panel {
         position: fixed;
-        top: 56px;
+        top: 44px;
         right: 16px;
     }
 }

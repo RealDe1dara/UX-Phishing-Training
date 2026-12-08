@@ -34,8 +34,11 @@
 }
 @media (max-width: 560px) {
     .page {
-        padding-top: 24px;
-        padding-bottom: 48px;
+        padding: 16px 12px 40px;
+    }
+    .title-row {
+        gap: 12px;
+        margin-bottom: 16px;
     }
     .storage-notice {
         margin-right: 16px;

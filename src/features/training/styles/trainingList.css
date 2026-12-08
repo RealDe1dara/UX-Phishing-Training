@@ -40,13 +40,19 @@
     min-width: 0;
 }
 @media (max-width: 560px) {
+    .list-row {
+        min-height: 0;
+        gap: 8px;
+        padding: 10px 12px;
+    }
     .list-row > .sds-heading {
         min-width: 120px;
+        line-height: 20px;
     }
     .list-row .progress-group,
     .row-actions {
-        width: calc(100% - 56px);
-        margin-left: 56px;
+        width: calc(100% - 40px);
+        margin-left: 40px;
         flex: 1 0 auto;
     }
     .list-row .progress-group {
@@ -54,10 +60,12 @@
     }
     .row-actions {
         order: 3;
+        justify-content: flex-end;
     }
     .row-actions .sds-button {
-        flex: 1;
-        padding-right: 16px;
-        padding-left: 16px;
+        flex: 0 1 auto;
+        padding-right: 12px;
+        padding-left: 12px;
+        white-space: nowrap;
     }
 }

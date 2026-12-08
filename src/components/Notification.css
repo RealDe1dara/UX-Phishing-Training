@@ -30,3 +30,13 @@
     font-size: 22px;
     line-height: 28px;
 }
+
+@media (max-width: 560px) {
+    .sds-notification {
+        padding: 12px 16px;
+    }
+    .sds-notification .sds-heading--3 {
+        font-size: 18px;
+        line-height: 24px;
+    }
+}

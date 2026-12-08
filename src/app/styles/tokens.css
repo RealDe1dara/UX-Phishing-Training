@@ -87,3 +87,21 @@
     --sds-color-pressed: #ffffff29;
     --sds-color-disabled: #999999;
 }
+
+@media (max-width: 760px) {
+    :root {
+        --app-header-height: 104px;
+    }
+}
+
+@media (max-width: 560px) {
+    :root {
+        --sds-font-caption: 0.75rem;
+        --sds-font-control: 0.8125rem;
+        --sds-font-body: 0.875rem;
+        --sds-font-section: 1.125rem;
+        --sds-font-title: 1.5rem;
+        --sds-radius-400: 12px;
+        --app-header-height: 84px;
+    }
+}

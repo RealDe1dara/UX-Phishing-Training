@@ -29,3 +29,12 @@
     background: var(--sds-color-brand-800);
     transition: width 240ms ease;
 }
+
+@media (max-width: 560px) {
+    .progress-group {
+        gap: 12px;
+    }
+    .progress-track {
+        height: 6px;
+    }
+}

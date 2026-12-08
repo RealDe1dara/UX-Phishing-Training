@@ -13,3 +13,15 @@
     background: var(--sds-color-brand-800);
     color: var(--sds-color-on-primary);
 }
+
+@media (max-width: 560px) {
+    .list-marker {
+        width: 32px;
+        height: 32px;
+        font-size: 13px;
+    }
+    .list-marker > svg {
+        width: 15px;
+        height: 15px;
+    }
+}

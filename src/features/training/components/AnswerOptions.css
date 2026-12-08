@@ -17,3 +17,9 @@
 .answer-unsure {
     grid-column: 1/-1;
 }
+
+@media (max-width: 560px) {
+    .answer-card {
+        padding: 14px 16px;
+    }
+}

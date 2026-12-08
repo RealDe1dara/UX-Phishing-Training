@@ -22,3 +22,9 @@
         grid-column: 1;
     }
 }
+
+@media (max-width: 560px) {
+    .explanation-card {
+        padding: 14px 16px;
+    }
+}

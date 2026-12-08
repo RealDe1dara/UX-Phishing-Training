@@ -9,3 +9,11 @@
     font-size: var(--sds-font-caption);
     font-weight: 500;
 }
+
+@media (max-width: 560px) {
+    .status-pill {
+        min-height: 26px;
+        padding: 3px 8px;
+        border-radius: 6px;
+    }
+}

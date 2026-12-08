@@ -55,3 +55,17 @@
         min-height: 44px;
     }
 }
+
+@media (max-width: 560px) {
+    .sds-button {
+        min-height: 36px;
+        padding: 6px 14px;
+        border-radius: 18px;
+        line-height: 20px;
+    }
+}
+@media (max-width: 560px) and (pointer: coarse) {
+    .sds-button {
+        min-height: 40px;
+    }
+}

@@ -25,3 +25,13 @@
         line-height: 36px;
     }
 }
+
+@media (max-width: 560px) {
+    .sds-heading--1 {
+        font-size: var(--sds-font-title);
+        line-height: 32px;
+    }
+    .sds-heading--2 {
+        line-height: 24px;
+    }
+}

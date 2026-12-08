@@ -36,6 +36,9 @@
     .modal-actions.two {
         flex-direction: column;
     }
+    .score-list .score-percent {
+        font-size: 28px;
+    }
 }
 
 .statistics-link {

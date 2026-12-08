@@ -123,7 +123,10 @@
 }
 @media (max-width: 560px) {
     .exam-result {
-        padding: 16px;
+        padding: 12px;
+    }
+    .exam-result__metrics dd {
+        font-size: 24px;
     }
 }
 @media (pointer: coarse) {

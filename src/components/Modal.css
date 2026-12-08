@@ -43,7 +43,9 @@ dialog.modal::backdrop {
 }
 @media (max-width: 560px) {
     .modal {
-        padding: 24px;
+        gap: 16px;
+        padding: 16px;
+        border-radius: 20px;
         max-height: calc(100dvh - 32px);
     }
 }
@@ -51,5 +53,17 @@ dialog.modal::backdrop {
     .modal-close {
         width: 48px;
         min-height: 48px;
+    }
+}
+
+@media (max-width: 560px) {
+    .modal > .sds-heading {
+        font-size: 20px;
+        line-height: 28px;
+    }
+    .modal-close {
+        width: 40px;
+        min-height: 40px;
+        font-size: 22px;
     }
 }
